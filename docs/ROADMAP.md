@@ -19,7 +19,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 05a `chore/tailwind-config`: install Tailwind v3 + PostCSS + autoprefixer, `tailwind.config.ts`, `postcss.config.js`
 - [x] 05b `chore/tailwind-styles`: `src/styles/index.css` with `@tailwind` directives, imported in `main.tsx`, first utility classes
 - [x] 06 `style/design-tokens`: CSS variables + Tailwind colour/radius/shadow mapping
-- [ ] 07 `style/google-sans`: load Google Sans, set as default sans font
+- [x] 07 `style/google-sans`: load Google Sans, set as default sans font
 - [ ] 08 `chore/shadcn-init`: `components.json`, shadcn CSS vars wired to our tokens, `Button`
 - [ ] 09 `test/vitest-setup`: Vitest + RTL + jsdom, first App test
 - [ ] 10 `ci/github-actions`: lint, typecheck, test, build on every PR
