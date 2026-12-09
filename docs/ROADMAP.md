@@ -13,7 +13,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
   - Vite **7** + `rollup` → `@rollup/wasm-node` override on purpose: Windows Application Control
     blocks native `.node` bindings (Vite 8's Rolldown, native Rollup). Don't upgrade without testing.
   - TypeScript pinned to 6.0.x: typescript-eslint supports `<6.1`.
-- [ ] 02b `chore/vite-react-plugin`: `vite.config.ts` with `@vitejs/plugin-react` (Fast Refresh) + extract `App.tsx`
+- [x] 02b `chore/vite-react-plugin`: `vite.config.ts` with `@vitejs/plugin-react` (Fast Refresh) + extract `App.tsx`
 - [ ] 03 `chore/eslint-prettier`: flat ESLint (react-hooks, refresh), Prettier, `lint`/`format`/`typecheck` scripts
 - [ ] 04 `chore/path-alias`: `@/` alias in tsconfig + vite, `lib/utils.ts` with `cn()`
 - [ ] 05 `chore/tailwind`: Tailwind v3 + PostCSS + autoprefixer + `styles/index.css`

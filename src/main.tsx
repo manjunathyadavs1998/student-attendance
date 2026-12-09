@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
 
 // The <div id="root"> in index.html is where React takes over the page.
 const rootElement = document.getElementById('root');
@@ -9,6 +10,6 @@ if (!rootElement) throw new Error('Root element #root not found');
 // effects in development only, to surface impure code and missing effect cleanups.
 createRoot(rootElement).render(
   <StrictMode>
-    <h1>Attendly</h1>
+    <App />
   </StrictMode>,
 );
