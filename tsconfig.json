@@ -18,7 +18,14 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+
+    // `@/lib/utils` → `src/lib/utils`. Paths resolve relative to this file (no baseUrl needed).
+    // Keep in sync with `resolve.alias` in vite.config.ts: TS uses this for type-checking,
+    // Vite uses its own alias for bundling.
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src"]
 }
