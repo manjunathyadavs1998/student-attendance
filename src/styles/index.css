@@ -10,6 +10,40 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Design tokens (values from docs/DESIGN_NOTES.md §3).
+   * Stored as bare "R G B" triplets, NOT rgb(...), so tailwind.config.ts can wrap them as
+   * rgb(var(--x) / <alpha-value>) and every opacity modifier works: bg-brand/10, border-line/60.
+   * A dark theme (PR 67) will redefine these same names under html.dark.
+   */
+  :root {
+    /* surfaces */
+    --canvas: 245 246 248; /* page background */
+    --surface: 255 255 255; /* cards, header, sidebar */
+    --surface-2: 243 244 246; /* table header, hover, input background */
+    --line: 229 231 235; /* borders, dividers */
+
+    /* text, from strongest to most muted */
+    --t1: 17 24 39; /* headings, KPI values */
+    --t2: 75 85 99; /* body text */
+    --t3: 104 111 124; /* captions, placeholders */
+
+    /* brand + navigation */
+    --brand: 240 106 79; /* coral: logo, primary button, accents */
+    --nav-active: 28 28 32; /* active sidebar tile */
+
+    /* attendance status: base colour for fills/tints, -strong for text on a tint */
+    --present: 34 170 102;
+    --present-strong: 20 122 58;
+    --absent: 240 112 90;
+    --absent-strong: 196 62 42;
+    --late: 245 180 60;
+    --late-strong: 161 98 7;
+
+    /* shape: shadcn/ui components (PR 08) derive their radii from this */
+    --radius: 0.75rem;
+  }
+
   /* Let the app fill the viewport so layouts can use h-full / grid rows */
   html,
   body,
@@ -18,6 +52,7 @@
   }
 
   body {
+    @apply bg-canvas text-t1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

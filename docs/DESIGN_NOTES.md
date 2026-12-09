@@ -40,18 +40,21 @@ Findings from reviewing `../dsa-visualiser/app`:
 
 | Token | Light (RGB) | Use |
 |---|---|---|
-| `bg` | 245 246 248 | page background |
+| `canvas` | 245 246 248 | page background (`bg-canvas`; renamed from `bg` to avoid `bg-bg`) |
 | `surface` | 255 255 255 | cards, header, sidebar |
 | `surface-2` | 243 244 246 | table header, hover, input bg |
 | `line` | 229 231 235 | borders, dividers |
 | `t1` | 17 24 39 | headings, values |
 | `t2` | 75 85 99 | body text |
-| `t3` | 107 114 128 | muted / captions |
+| `t3` | 104 111 124 | muted / captions |
 | `brand` | 240 106 79 | coral: logo, primary button, active accents |
 | `present` | 34 170 102 | green: present, success |
 | `absent` | 240 112 90 | coral-red: absent, below threshold |
 | `late` | 245 180 60 | amber: late |
 | `nav-active` | 28 28 32 | active sidebar tile |
+| `present-strong` | 20 122 58 | green text on a `present/12` tint |
+| `absent-strong` | 196 62 42 | red text on an `absent/12` tint |
+| `late-strong` | 161 98 7 | amber text on a `late/12` tint |
 
 Status chips use the colour at ~12% as background and a darker text shade
 (`present/12` + `text-present-strong`, etc.). The dark theme flips the same
