@@ -1,0 +1,28 @@
+{
+  "name": "attendly",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.70.2"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "rollup": "npm:@rollup/wasm-node@^4.70.2",
+    "typescript": "~6.0.3",
+    "vite": "^7.3.8"
+  }
+}

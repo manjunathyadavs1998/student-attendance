@@ -9,7 +9,11 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 01b `docs/roadmap`: this roadmap
 - [x] 01c `docs/design-notes`: styling findings, layout, tokens, typography
 - [x] 01d `chore/gitattributes`: enforce LF line endings (Windows checkout)
-- [ ] 02 `chore/vite-skeleton`: Vite + React 19 + TS, renders "Attendly" (*createRoot, StrictMode*)
+- [x] 02a `chore/vite-skeleton`: Vite 7 + React 19 + TS 6, no config yet, renders "Attendly" (*createRoot, StrictMode*)
+  - Vite **7** + `rollup` → `@rollup/wasm-node` override on purpose: Windows Application Control
+    blocks native `.node` bindings (Vite 8's Rolldown, native Rollup). Don't upgrade without testing.
+  - TypeScript pinned to 6.0.x: typescript-eslint supports `<6.1`.
+- [ ] 02b `chore/vite-react-plugin`: `vite.config.ts` with `@vitejs/plugin-react` (Fast Refresh) + extract `App.tsx`
 - [ ] 03 `chore/eslint-prettier`: flat ESLint (react-hooks, refresh), Prettier, `lint`/`format`/`typecheck` scripts
 - [ ] 04 `chore/path-alias`: `@/` alias in tsconfig + vite, `lib/utils.ts` with `cn()`
 - [ ] 05 `chore/tailwind`: Tailwind v3 + PostCSS + autoprefixer + `styles/index.css`
