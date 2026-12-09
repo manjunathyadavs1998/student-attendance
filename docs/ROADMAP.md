@@ -1,0 +1,150 @@
+# Roadmap
+
+Each line is **one PR** (≤ 5 files, ≤ ~200 lines). Do them in order; each PR ticks its own box.
+Concepts in *italics* are the React/tooling ideas that PR practises.
+
+## Phase 0: Foundation
+
+- [x] 01a `docs/project-rules`: CLAUDE.md + `next-pr` skill
+- [x] 01b `docs/roadmap`: this roadmap
+- [ ] 01c `docs/design-notes`: styling findings, layout, tokens, typography
+- [ ] 01d `chore/gitattributes`: enforce LF line endings (Windows checkout)
+- [ ] 02 `chore/vite-skeleton`: Vite + React 19 + TS, renders "Attendly" (*createRoot, StrictMode*)
+- [ ] 03 `chore/eslint-prettier`: flat ESLint (react-hooks, refresh), Prettier, `lint`/`format`/`typecheck` scripts
+- [ ] 04 `chore/path-alias`: `@/` alias in tsconfig + vite, `lib/utils.ts` with `cn()`
+- [ ] 05 `chore/tailwind`: Tailwind v3 + PostCSS + autoprefixer + `styles/index.css`
+- [ ] 06 `style/design-tokens`: CSS variables + Tailwind colour/radius/shadow mapping
+- [ ] 07 `style/google-sans`: load Google Sans, set as default sans font
+- [ ] 08 `chore/shadcn-init`: `components.json`, shadcn CSS vars wired to our tokens, `Button`
+- [ ] 09 `test/vitest-setup`: Vitest + RTL + jsdom, first App test
+- [ ] 10 `ci/github-actions`: lint, typecheck, test, build on every PR
+
+## Phase 1: App shell
+
+- [ ] 11 `feat/router`: react-router with placeholder pages (*declarative routes*)
+- [ ] 12 `feat/app-shell-layout`: AppShell grid with `<Outlet/>` (*composition, children*)
+- [ ] 13 `feat/sidebar-nav`: icon rail with `NavLink` active state + tooltips
+- [ ] 14 `feat/ui-store`: Zustand store for sidebar collapse, persisted (*Zustand, persist*)
+- [ ] 15 `feat/header-brand`: logo tile + title/subtitle
+- [ ] 16 `feat/header-notifications`: bell with unread dot
+- [ ] 17 `feat/header-user-menu`: Avatar + DropdownMenu (*Radix, controlled/uncontrolled*)
+- [ ] 18 `feat/page-header`: reusable `PageHeader` ("Attendance Overview")
+- [ ] 19 `feat/error-boundary-404`: ErrorBoundary + NotFound route
+
+## Phase 2: Data layer (mock API)
+
+- [ ] 20 `feat/domain-types`: `Student`, `ClassRoom`, `AttendanceRecord`, `AttendanceStatus`, DTOs
+- [ ] 21 `feat/mock-data-seed`: `mocks/data/classes.json`, `students.json`
+- [ ] 22 `feat/mock-attendance-gen`: deterministic attendance generator (seeded) for the last 30 days
+- [ ] 23 `chore/msw-setup`: MSW worker, start only in dev (*async bootstrap*)
+- [ ] 24 `feat/msw-classes-students`: handlers `GET /api/classes`, `GET /api/students`
+- [ ] 25 `feat/msw-attendance-stats`: handlers for summary, trend, class-wise, breakdown
+- [ ] 26 `feat/msw-attendance-records`: records (filter, sort, paginate) + at-risk
+- [ ] 27 `feat/api-client`: fetch wrapper, `ApiError`, `VITE_API_URL`, `.env.example`
+- [ ] 28 `feat/query-client`: TanStack Query provider + devtools (*context providers*)
+- [ ] 29 `feat/query-keys-classes`: query-key factory + `useClasses` (*useQuery*)
+
+## Phase 3: Filters (Redux Toolkit)
+
+- [ ] 30 `feat/redux-store`: `configureStore`, Provider, typed `useAppDispatch`/`useAppSelector`
+- [ ] 31 `feat/filters-slice`: draft vs applied filters, `apply`/`reset` actions + tests (*reducers, immutability*)
+- [ ] 32 `feat/filter-class-section`: shadcn Select, wired to the draft filters
+- [ ] 33 `feat/filter-student-search`: Popover + Command combobox (*useDeferredValue*)
+- [ ] 34 `feat/use-debounce`: `useDebounce` hook + test (*custom hooks, useEffect cleanup*)
+- [ ] 35 `feat/filter-date-range`: Calendar range picker in a Popover (*date-fns*)
+- [ ] 36 `feat/filter-status`: status select
+- [ ] 37 `feat/filter-actions`: Apply / Reset buttons + FilterBar layout (*useId for labels*)
+
+## Phase 4: KPI cards
+
+- [ ] 38 `feat/stat-card`: `StatCard` with icon tile, value, caption (*props, cva variants*)
+- [ ] 39 `feat/sparkline`: tiny Recharts bar sparkline
+- [ ] 40 `feat/summary-query`: `useAttendanceSummary(filters)` (*query keys with params*)
+- [ ] 41 `feat/kpi-row`: four KPI cards wired to data
+- [ ] 42 `feat/kpi-loading-error`: Skeleton + error/retry states (*isPending, isError, refetch*)
+- [ ] 43 `feat/number-format`: `formatNumber`/`formatPercent` with `Intl` + tests
+
+## Phase 5: Charts
+
+- [ ] 44 `feat/chart-card`: `ChartCard` wrapper (title, subtitle, body)
+- [ ] 45 `feat/chart-theme`: shadcn `chart.tsx` + colour config from tokens
+- [ ] 46 `feat/trend-chart`: Attendance Trend line chart (present vs absent %)
+- [ ] 47 `feat/trend-tooltip`: custom tooltip matching the design
+- [ ] 48 `feat/classwise-chart`: bar chart, bars below threshold in coral (*derived data, useMemo*)
+- [ ] 49 `feat/breakdown-donut`: donut with centre label
+- [ ] 50 `feat/breakdown-legend`: legend with % and counts
+
+## Phase 6: Student records table
+
+- [ ] 51 `feat/table-primitives`: shadcn Table + `StatusBadge`
+- [ ] 52 `feat/student-avatar`: initials avatar with deterministic colour
+- [ ] 53 `feat/records-query`: `useAttendanceRecords(params)` (*placeholderData: keepPreviousData*)
+- [ ] 54 `feat/records-table`: rows rendered from data
+- [ ] 55 `feat/records-search`: search box using `useDebounce` (*controlled inputs*)
+- [ ] 56 `feat/records-sort`: Sort-by dropdown (*useReducer for table state*)
+- [ ] 57 `feat/records-filter-popover`: quick filter popover
+- [ ] 58 `feat/records-pagination`: server-side pagination (*useTransition*)
+- [ ] 59 `feat/records-export`: CSV download of the current page (*useRef, Blob*)
+- [ ] 60 `feat/table-prefs-store`: persist page size + sort in Zustand
+
+## Phase 7: Students requiring attention
+
+- [ ] 61 `feat/at-risk-query`: `useAtRiskStudents(threshold)`
+- [ ] 62 `feat/at-risk-item`: avatar + name + class + progress bar + %
+- [ ] 63 `feat/at-risk-card`: list card with empty state
+
+## Phase 8: Dashboard assembly & polish
+
+- [ ] 64 `feat/dashboard-grid`: responsive grid matching the design
+- [ ] 65 `feat/use-media-query`: `useMediaQuery` (*useSyncExternalStore*)
+- [ ] 66 `feat/mobile-sidebar`: Sheet-based sidebar on small screens
+- [ ] 67 `feat/dark-theme`: dark tokens + toggle in Zustand (*useLayoutEffect to avoid flash*)
+- [ ] 68 `perf/lazy-routes`: `React.lazy` + `Suspense` per route
+- [ ] 69 `a11y/pass`: focus rings, aria labels, keyboard checks
+
+## Phase 9: More pages (practise mutations and forms)
+
+- [ ] 70+ Students page: list + add/edit with react-hook-form + zod (*useActionState, useFormStatus*)
+- [ ] Mark-attendance page: per-row present/absent/late (*useMutation, optimistic updates, useOptimistic*)
+- [ ] Classes, Reports, Settings pages (*useContext for a settings context*)
+- [ ] Swap MSW for the real local backend (designed separately)
+
+---
+
+## API contract (implemented by MSW; the real backend must match)
+
+| Method & path | Query params | Returns |
+|---|---|---|
+| `GET /api/classes` | – | `ClassRoom[]` (`{ id, grade, section }`) |
+| `GET /api/students` | `classId?, section?, q?` | `Student[]` |
+| `GET /api/attendance/summary` | filters* | `{ total, present, absent, late, classes, spark: {present[],absent[],late[],total[]} }` |
+| `GET /api/attendance/trend` | filters* | `{ date, presentPct, absentPct }[]` |
+| `GET /api/attendance/class-wise` | filters* | `{ grade, avgPct }[]` |
+| `GET /api/attendance/breakdown` | filters* | `{ status, count, pct }[]` |
+| `GET /api/attendance/records` | filters*, `q, sort, page, pageSize` | `{ items: RecordRow[], total, page, pageSize }` |
+| `GET /api/students/at-risk` | `threshold=75` | `{ student, classLabel, pct }[]` |
+
+\* filters = `classId, section, studentId, from, to, status` (all optional, ISO dates).
+
+## React concept map (where each is practised)
+
+| Concept | PR |
+|---|---|
+| useState, props, composition | 12, 15, 38 |
+| useEffect + cleanup | 34 |
+| useRef | 59 |
+| useMemo / useCallback | 48, 56 |
+| useReducer | 56 |
+| useContext | 28 (providers), Phase 9 |
+| useId | 37 |
+| useDeferredValue | 33 |
+| useTransition | 58 |
+| useLayoutEffect | 67 |
+| useSyncExternalStore | 65 |
+| useOptimistic, useActionState, useFormStatus | Phase 9 |
+| Custom hooks | 29, 34, 40, 65 |
+| Suspense + lazy | 68 |
+| Error boundaries | 19 |
+| TanStack Query (useQuery, keys, placeholderData, mutations) | 29, 40, 53, Phase 9 |
+| Redux Toolkit (slice, selectors, typed hooks) | 30, 31 |
+| Zustand (store, persist, selectors) | 14, 60, 67 |
