@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import defaultTheme from 'tailwindcss/defaultTheme';
 
 /** Map a CSS variable holding an "R G B" triplet to a colour that supports opacity modifiers. */
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
@@ -9,6 +10,11 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      // `font-sans` is what Preflight applies to <html>, so this sets the font app-wide.
+      // Fallbacks (Tailwind's system stack) render if Google Fonts is slow or blocked.
+      fontFamily: {
+        sans: ['"Google Sans"', ...defaultTheme.fontFamily.sans],
+      },
       // Semantic colour tokens; values live in src/styles/index.css (:root).
       // Each becomes bg-*, text-*, border-*, ring-*, fill-*, stroke-* … e.g. bg-brand/10.
       colors: {
