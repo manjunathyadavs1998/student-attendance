@@ -20,8 +20,10 @@
     "format:check": "prettier . --check"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^2.6.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -15,7 +15,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
   - TypeScript pinned to 6.0.x: typescript-eslint supports `<6.1`.
 - [x] 02b `chore/vite-react-plugin`: `vite.config.ts` with `@vitejs/plugin-react` (Fast Refresh) + extract `App.tsx`
 - [x] 03 `chore/eslint-prettier`: flat ESLint (react-hooks, refresh), Prettier, `lint`/`format`/`typecheck` scripts
-- [ ] 04 `chore/path-alias`: `@/` alias in tsconfig + vite, `lib/utils.ts` with `cn()`
+- [x] 04 `chore/path-alias`: `@/` alias in tsconfig + vite, `lib/utils.ts` with `cn()`
 - [ ] 05 `chore/tailwind`: Tailwind v3 + PostCSS + autoprefixer + `styles/index.css`
 - [ ] 06 `style/design-tokens`: CSS variables + Tailwind colour/radius/shadow mapping
 - [ ] 07 `style/google-sans`: load Google Sans, set as default sans font
