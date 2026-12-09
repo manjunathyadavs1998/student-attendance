@@ -17,7 +17,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 03 `chore/eslint-prettier`: flat ESLint (react-hooks, refresh), Prettier, `lint`/`format`/`typecheck` scripts
 - [x] 04 `chore/path-alias`: `@/` alias in tsconfig + vite, `lib/utils.ts` with `cn()`
 - [x] 05a `chore/tailwind-config`: install Tailwind v3 + PostCSS + autoprefixer, `tailwind.config.ts`, `postcss.config.js`
-- [ ] 05b `chore/tailwind-styles`: `src/styles/index.css` with `@tailwind` directives, imported in `main.tsx`, first utility classes
+- [x] 05b `chore/tailwind-styles`: `src/styles/index.css` with `@tailwind` directives, imported in `main.tsx`, first utility classes
 - [ ] 06 `style/design-tokens`: CSS variables + Tailwind colour/radius/shadow mapping
 - [ ] 07 `style/google-sans`: load Google Sans, set as default sans font
 - [ ] 08 `chore/shadcn-init`: `components.json`, shadcn CSS vars wired to our tokens, `Button`

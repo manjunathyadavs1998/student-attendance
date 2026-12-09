@@ -1,0 +1,24 @@
+/*
+ * Global stylesheet: the ONLY hand-written CSS file in the app (see CLAUDE.md).
+ * PostCSS + Tailwind replace the three directives below with generated CSS:
+ *   base:       Preflight (a modern CSS reset) + our @layer base rules
+ *   components: component classes (none yet)
+ *   utilities:  every utility class Tailwind finds in `content` files
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Let the app fill the viewport so layouts can use h-full / grid rows */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

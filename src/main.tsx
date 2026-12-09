@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
+// Imported once at the entry point; Vite injects it (HMR in dev, a hashed .css file in build).
+import '@/styles/index.css';
 
 // The <div id="root"> in index.html is where React takes over the page.
 const rootElement = document.getElementById('root');
