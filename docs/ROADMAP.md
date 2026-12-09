@@ -7,7 +7,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 - [x] 01a `docs/project-rules`: CLAUDE.md + `next-pr` skill
 - [x] 01b `docs/roadmap`: this roadmap
-- [ ] 01c `docs/design-notes`: styling findings, layout, tokens, typography
+- [x] 01c `docs/design-notes`: styling findings, layout, tokens, typography
 - [ ] 01d `chore/gitattributes`: enforce LF line endings (Windows checkout)
 - [ ] 02 `chore/vite-skeleton`: Vite + React 19 + TS, renders "Attendly" (*createRoot, StrictMode*)
 - [ ] 03 `chore/eslint-prettier`: flat ESLint (react-hooks, refresh), Prettier, `lint`/`format`/`typecheck` scripts
