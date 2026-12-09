@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import animate from 'tailwindcss-animate';
 import defaultTheme from 'tailwindcss/defaultTheme';
 
 /** Map a CSS variable holding an "R G B" triplet to a colour that supports opacity modifiers. */
@@ -27,11 +28,25 @@ export default {
         t1: token('t1'),
         t2: token('t2'),
         t3: token('t3'),
-        brand: token('brand'),
+        brand: { DEFAULT: token('brand'), strong: token('brand-strong') },
         'nav-active': token('nav-active'),
         present: { DEFAULT: token('present'), strong: token('present-strong') },
         absent: { DEFAULT: token('absent'), strong: token('absent-strong') },
         late: { DEFAULT: token('late'), strong: token('late-strong') },
+
+        // shadcn/ui role names (used inside components/ui); they point at our tokens in index.css
+        background: token('background'),
+        foreground: token('foreground'),
+        card: { DEFAULT: token('card'), foreground: token('card-foreground') },
+        popover: { DEFAULT: token('popover'), foreground: token('popover-foreground') },
+        primary: { DEFAULT: token('primary'), foreground: token('primary-foreground') },
+        secondary: { DEFAULT: token('secondary'), foreground: token('secondary-foreground') },
+        muted: { DEFAULT: token('muted'), foreground: token('muted-foreground') },
+        accent: { DEFAULT: token('accent'), foreground: token('accent-foreground') },
+        destructive: { DEFAULT: token('destructive'), foreground: token('destructive-foreground') },
+        border: token('border'),
+        input: token('input'),
+        ring: token('ring'),
       },
       borderRadius: {
         // shadcn/ui convention: one --radius, the rest derived from it
@@ -45,5 +60,6 @@ export default {
       },
     },
   },
-  plugins: [],
+  // animate-in / fade-in / slide-in-from-* … used by shadcn popovers, dialogs, dropdowns
+  plugins: [animate],
 } satisfies Config;

@@ -29,7 +29,8 @@
     --t3: 104 111 124; /* captions, placeholders */
 
     /* brand + navigation */
-    --brand: 240 106 79; /* coral: logo, primary button, accents */
+    --brand: 240 106 79; /* coral: logo, accents, focus ring */
+    --brand-strong: 196 78 54; /* darker coral: button backgrounds (white text = 4.68:1, WCAG AA) */
     --nav-active: 28 28 32; /* active sidebar tile */
 
     /* attendance status: base colour for fills/tints, -strong for text on a tint */
@@ -40,8 +41,34 @@
     --late: 245 180 60;
     --late-strong: 161 98 7;
 
-    /* shape: shadcn/ui components (PR 08) derive their radii from this */
+    /* shape: shadcn/ui components derive their radii from this */
     --radius: 0.75rem;
+
+    /*
+     * shadcn/ui role names → our tokens. Generated components use classes like
+     * bg-primary / border-input; pointing these at our tokens means we never edit
+     * colours inside components/ui. Values are var() references, so a theme change
+     * to our tokens flows through automatically.
+     */
+    --background: var(--surface); /* control surfaces (outline button, inputs) */
+    --foreground: var(--t1);
+    --card: var(--surface);
+    --card-foreground: var(--t1);
+    --popover: var(--surface); /* dropdowns, selects, popovers */
+    --popover-foreground: var(--t1);
+    --primary: var(--brand-strong); /* main call to action, e.g. "Apply filters" */
+    --primary-foreground: 255 255 255;
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--t1);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--t3);
+    --accent: var(--surface-2); /* hover/highlight background in menus and ghost buttons */
+    --accent-foreground: var(--t1);
+    --destructive: var(--absent-strong);
+    --destructive-foreground: 255 255 255;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--brand); /* keyboard focus outline */
   }
 
   /* Let the app fill the viewport so layouts can use h-full / grid rows */
