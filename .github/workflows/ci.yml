@@ -1,0 +1,44 @@
+name: CI
+
+# Runs on every pull request, and on every push to main (so main is always known-good).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The workflow only needs to read the code.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the older, now-pointless run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm # caches ~/.npm, keyed on package-lock.json
+
+      # `npm ci` installs exactly what package-lock.json says (and fails if it disagrees
+      # with package.json), unlike `npm install`, which may update the lockfile.
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Format check
+        run: npm run format:check
+      - name: Test
+        run: npm run test:run
+      - name: Build
+        run: npm run build
