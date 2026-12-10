@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router';
+import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
@@ -34,16 +35,19 @@ function HomePage() {
 
 /**
  * Root component: the route table. <Routes> renders the <Route> whose `path` matches the
- * current URL. The app shell layout will wrap these routes in PR 12.
+ * current URL. Every route is nested inside the pathless <AppShell /> layout route, so the
+ * header and sidebar stay mounted while only the page at its <Outlet /> changes.
  */
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      {/* Routes can be generated from data: `key` is required on list items, as in any .map() */}
-      {PLACEHOLDER_ROUTES.map(({ path, title }) => (
-        <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
-      ))}
+      <Route element={<AppShell />}>
+        <Route path="/" element={<HomePage />} />
+        {/* Routes can be generated from data: `key` is required on list items, as in any .map() */}
+        {PLACEHOLDER_ROUTES.map(({ path, title }) => (
+          <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
+        ))}
+      </Route>
     </Routes>
   );
 }
