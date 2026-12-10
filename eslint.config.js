@@ -23,6 +23,15 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // shadcn/ui files conventionally export helpers next to the component
+    // (buttonVariants, badgeVariants…). Editing them just triggers a full reload
+    // instead of Fast Refresh, which is fine for these rarely-edited primitives.
+    files: ['src/components/ui/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
   // Must be last: turns off stylistic rules that would fight with Prettier.
   prettier,
 ]);

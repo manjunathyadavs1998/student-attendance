@@ -21,7 +21,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 06 `style/design-tokens`: CSS variables + Tailwind colour/radius/shadow mapping
 - [x] 07 `style/google-sans`: load Google Sans, set as default sans font
 - [x] 08a `chore/shadcn-init`: `components.json`, shadcn role vars → our tokens, `brand-strong`, `tailwindcss-animate`
-- [ ] 08b `feat/button`: shadcn `Button` (cva variants) via the CLI, first use in `App`
+- [x] 08b `feat/button`: shadcn `Button` (cva variants) via the CLI, first use in `App`
 - [ ] 09 `test/vitest-setup`: Vitest + RTL + jsdom, first App test
 - [ ] 10 `ci/github-actions`: lint, typecheck, test, build on every PR
 
