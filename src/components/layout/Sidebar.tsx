@@ -9,10 +9,11 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { NavLink } from 'react-router';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
 // Order and icons follow the mockup. Paths match the routes in App.tsx.
-// (Tooltips come in 13b; a logout button once there is auth.)
+// (A logout button comes once there is auth.)
 const NAV_ITEMS: { to: string; label: string; icon: LucideIcon }[] = [
   { to: '/', label: 'Dashboard', icon: LayoutGrid },
   { to: '/students', label: 'Students', icon: Users },
@@ -30,34 +31,52 @@ export function Sidebar() {
       aria-label="Sidebar"
       className="flex flex-col items-center rounded-2xl bg-surface p-3 shadow-card"
     >
-      <nav aria-label="Main">
-        <ul className="flex flex-col items-center gap-2">
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-            <li key={to}>
-              <NavLink
-                to={to}
-                // Without `end`, "/" would count as active on every page (every URL starts with "/")
-                end={to === '/'}
-                // Icon-only link: the label is its accessible name for screen readers
-                aria-label={label}
-                // NavLink passes { isActive } to className and sets aria-current="page" itself
-                className={({ isActive }) =>
-                  cn(
-                    'flex h-12 w-12 items-center justify-center rounded-xl transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    // text-surface = white, readable on the near-black active tile
-                    isActive
-                      ? 'bg-nav-active text-surface'
-                      : 'text-t2 hover:bg-surface-2 hover:text-t1',
-                  )
-                }
-              >
-                <Icon className="size-5" />
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {/* One provider shares the hover-delay settings between tooltips. When tooltips are used
+          outside the sidebar, move it up to the app root (main.tsx). */}
+      <TooltipProvider delayDuration={400}>
+        <nav aria-label="Main">
+          <ul className="flex flex-col items-center gap-2">
+            {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+              <li key={to}>
+                <Tooltip>
+                  {/* asChild: the trigger IS the NavLink (no extra wrapper element), so Radix
+                      adds its hover/focus handling to the existing <a> */}
+                  <TooltipTrigger asChild>
+                    <NavLink
+                      to={to}
+                      // Without `end`, "/" would count as active on every page
+                      end={to === '/'}
+                      // Icon-only link: the label is its accessible name for screen readers
+                      aria-label={label}
+                      // A plain string, NOT a function: <TooltipTrigger asChild> merges classNames
+                      // as strings and would turn NavLink's `({ isActive }) => …` into text.
+                      // NavLink sets aria-current="page" on the active link, so style on that.
+                      className={cn(
+                        'flex h-12 w-12 items-center justify-center rounded-xl transition-colors',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        'text-t2 hover:bg-surface-2 hover:text-t1',
+                        // active tile: near-black with a white icon (text-surface = our white token)
+                        'aria-[current=page]:bg-nav-active aria-[current=page]:text-surface',
+                      )}
+                    >
+                      <Icon className="size-5" />
+                    </NavLink>
+                  </TooltipTrigger>
+                  {/* Opens to the right of the rail; className overrides shadcn's default coral
+                      background with the same near-black as the active tile (cn merges them) */}
+                  <TooltipContent
+                    side="right"
+                    sideOffset={12}
+                    className="bg-nav-active text-surface"
+                  >
+                    {label}
+                  </TooltipContent>
+                </Tooltip>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </TooltipProvider>
     </aside>
   );
 }
