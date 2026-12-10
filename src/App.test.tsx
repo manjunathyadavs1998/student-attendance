@@ -1,22 +1,39 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import App from './App';
 
+// Tests have no browser URL, so MemoryRouter keeps the "current location" in memory.
+// `initialEntries` is the URL we pretend the user is on.
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
 describe('App', () => {
-  it('renders the brand heading', () => {
-    render(<App />);
+  it('renders the brand heading at /', () => {
+    renderAt('/');
 
     // getByRole finds elements the way assistive technology does: by role + accessible name
     expect(screen.getByRole('heading', { level: 1, name: 'Attendly' })).toBeInTheDocument();
   });
 
-  it('renders the Button preview (temporary, removed with the app shell)', () => {
-    render(<App />);
+  it('renders the Button preview at / (temporary, removed with the app shell)', () => {
+    renderAt('/');
 
     expect(screen.getByRole('button', { name: 'Apply filters' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Reset filters' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Disabled' })).toBeDisabled();
     // 7 buttons in the preview
     expect(screen.getAllByRole('button')).toHaveLength(7);
+  });
+
+  it('renders nothing for a path with no matching route (404 page arrives in PR 19)', () => {
+    renderAt('/does-not-exist');
+
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
   });
 });
