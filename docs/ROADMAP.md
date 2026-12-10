@@ -34,7 +34,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 13a `feat/sidebar-nav`: icon rail with `NavLink` active state (`lucide-react` icons)
 - [x] 13b `feat/sidebar-tooltips`: shadcn Tooltip showing each page name on hover/focus
 - [x] 14 `feat/ui-store`: Zustand store for sidebar collapse, persisted (*Zustand, persist*)
-- [ ] 15 `feat/header-brand`: logo tile + title/subtitle
+- [x] 15 `feat/header-brand`: logo tile + title/subtitle
 - [ ] 16 `feat/header-notifications`: bell with unread dot
 - [ ] 17 `feat/header-user-menu`: Avatar + DropdownMenu (*Radix, controlled/uncontrolled*)
 - [ ] 18 `feat/page-header`: reusable `PageHeader` ("Attendance Overview")

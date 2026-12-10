@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router';
+import { Header } from './Header';
 import { Sidebar } from './Sidebar';
 
 /**
@@ -10,13 +11,12 @@ import { Sidebar } from './Sidebar';
  *   │ aside  │ <Outlet /> (page)   │
  *   └────────┴─────────────────────┘
  *
- * The header is an empty frame for now (its content arrives in PRs 15–17). Routes nested
- * under this layout render at <Outlet />.
+ * Routes nested under this layout render at <Outlet />.
  */
 export function AppShell() {
   return (
     <div className="grid h-full grid-cols-[5rem_1fr] grid-rows-[auto_1fr] gap-4 p-4">
-      <header className="col-span-2 h-16 rounded-2xl bg-surface shadow-card" />
+      <Header className="col-span-2" />
 
       <Sidebar />
 
