@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
 import App from './App.tsx';
 // Imported once at the entry point; Vite injects it (HMR in dev, a hashed .css file in build).
 import '@/styles/index.css';
@@ -12,6 +13,10 @@ if (!rootElement) throw new Error('Root element #root not found');
 // effects in development only, to surface impure code and missing effect cleanups.
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    {/* BrowserRouter = history-API routing (real URLs like /students, no #). It provides the
+        routing context that <Routes>, <Link> and the navigation hooks read from. */}
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 );

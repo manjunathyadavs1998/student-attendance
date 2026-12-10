@@ -28,7 +28,8 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 ## Phase 1: App shell
 
-- [ ] 11 `feat/router`: react-router with placeholder pages (*declarative routes*)
+- [x] 11a `feat/router`: react-router v7, `BrowserRouter` in `main.tsx`, `<Routes>` in `App` with one route (*declarative routing, MemoryRouter in tests*)
+- [ ] 11b `feat/placeholder-pages`: `PlaceholderPage` + routes for students, classes, attendance, analytics, reports, settings
 - [ ] 12 `feat/app-shell-layout`: AppShell grid with `<Outlet/>` (*composition, children*)
 - [ ] 13 `feat/sidebar-nav`: icon rail with `NavLink` active state + tooltips
 - [ ] 14 `feat/ui-store`: Zustand store for sidebar collapse, persisted (*Zustand, persist*)

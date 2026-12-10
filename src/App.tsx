@@ -1,10 +1,8 @@
+import { Route, Routes } from 'react-router';
 import { Button } from '@/components/ui/button';
 
-/**
- * Root component. For now it renders the brand name and a temporary Button preview;
- * later PRs replace this with the router and the app shell (sidebar + header + pages).
- */
-export default function App() {
+/** Temporary home page: the brand name + Button preview (replaced by the dashboard in Phase 4+). */
+function HomePage() {
   return (
     <main className="space-y-6 p-8">
       <h1 className="text-3xl font-bold tracking-tight">Attendly</h1>
@@ -20,5 +18,17 @@ export default function App() {
         <Button disabled>Disabled</Button>
       </div>
     </main>
+  );
+}
+
+/**
+ * Root component: the route table. <Routes> renders the <Route> whose `path` matches the
+ * current URL. More routes arrive in 11b; the app shell layout wraps them in PR 12.
+ */
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+    </Routes>
   );
 }
