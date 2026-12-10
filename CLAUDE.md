@@ -12,8 +12,11 @@ styling findings and tokens are in `docs/DESIGN_NOTES.md`.
   listed in the PR but don't count toward the limit.
 - No drive-by refactors. If something unrelated needs fixing, add it to the
   roadmap as its own item.
-- The owner reviews and merges every PR. After opening a PR, **stop** — don't
-  start the next item until the previous one is merged into `main`.
+- **Local review first:** make the change on a branch and leave it **uncommitted**.
+  The owner reviews the working tree; commit, push and open the PR only after they
+  explicitly approve. The owner merges on GitHub.
+- Don't start the next item until the previous PR is merged into `main`.
+  **Never stack branches.**
 - Branch from fresh `main`: `git switch main && git pull`.
 - Branch names: `<type>/<short-slug>` (e.g. `feat/sidebar-nav`, `chore/eslint`).
 - Commits and PR titles follow Conventional Commits:
@@ -21,6 +24,16 @@ styling findings and tokens are in `docs/DESIGN_NOTES.md`.
 - Every PR body has: **What**, **Why**, **React concepts practised**,
   **How to verify**, and a checklist ticked from `npm run lint`,
   `npm run typecheck`, `npm test`, `npm run build` (once those scripts exist).
+
+## Machine constraints (Windows ARM64 dev box)
+
+- Windows Application Control **blocks native `.node` binaries**. That's why we use
+  **Vite 7** + `rollup` → `@rollup/wasm-node` override (not Vite 8/Rolldown),
+  **Tailwind v3** (v4's engine is native), `@vitejs/plugin-react` v5 (Babel).
+  Check every new package for native bindings before keeping it.
+- TypeScript stays on 6.0.x (typescript-eslint supports `<6.1`).
+- After changes to `tailwind.config.ts`, `postcss.config.js`, `vite.config.ts` or new
+  packages, a running `npm run dev` must be restarted (stale config otherwise).
 
 ## Tech stack (don't swap without asking)
 
