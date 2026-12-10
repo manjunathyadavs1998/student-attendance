@@ -24,7 +24,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 08b `feat/button`: shadcn `Button` (cva variants) via the CLI, first use in `App`
 - [x] 09a `test/vitest-setup`: Vitest 5 + RTL + jest-dom + jsdom, `test`/`test:run` scripts, first tests for `cn()`
 - [x] 09b `test/app-render`: first component tests: `App` render, and `Button` interactions with RTL + user-event
-- [ ] 10 `ci/github-actions`: lint, typecheck, test, build on every PR
+- [x] 10 `ci/github-actions`: lint, typecheck, format check, test, build on every PR and push to `main`
 
 ## Phase 1: App shell
 
