@@ -1,5 +1,16 @@
 import { Route, Routes } from 'react-router';
 import { Button } from '@/components/ui/button';
+import { PlaceholderPage } from '@/pages/PlaceholderPage';
+
+// One entry per sidebar destination (PR 13). Paths are relative to "/".
+const PLACEHOLDER_ROUTES = [
+  { path: 'students', title: 'Students' },
+  { path: 'classes', title: 'Classes' },
+  { path: 'attendance', title: 'Attendance' },
+  { path: 'analytics', title: 'Analytics' },
+  { path: 'reports', title: 'Reports' },
+  { path: 'settings', title: 'Settings' },
+] as const;
 
 /** Temporary home page: the brand name + Button preview (replaced by the dashboard in Phase 4+). */
 function HomePage() {
@@ -23,12 +34,16 @@ function HomePage() {
 
 /**
  * Root component: the route table. <Routes> renders the <Route> whose `path` matches the
- * current URL. More routes arrive in 11b; the app shell layout wraps them in PR 12.
+ * current URL. The app shell layout will wrap these routes in PR 12.
  */
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      {/* Routes can be generated from data: `key` is required on list items, as in any .map() */}
+      {PLACEHOLDER_ROUTES.map(({ path, title }) => (
+        <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
+      ))}
     </Routes>
   );
 }

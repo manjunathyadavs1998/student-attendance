@@ -31,6 +31,21 @@ describe('App', () => {
     expect(screen.getAllByRole('button')).toHaveLength(7);
   });
 
+  // it.each runs the same test once per row
+  it.each([
+    ['/students', 'Students'],
+    ['/classes', 'Classes'],
+    ['/attendance', 'Attendance'],
+    ['/analytics', 'Analytics'],
+    ['/reports', 'Reports'],
+    ['/settings', 'Settings'],
+  ])('renders the %s placeholder page titled "%s"', (path, title) => {
+    renderAt(path);
+
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(screen.getByText('This page is coming soon.')).toBeInTheDocument();
+  });
+
   it('renders nothing for a path with no matching route (404 page arrives in PR 19)', () => {
     renderAt('/does-not-exist');
 
