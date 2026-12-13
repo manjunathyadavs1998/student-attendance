@@ -1,0 +1,14 @@
+[
+  { "id": "6-A", "grade": 6, "section": "A" },
+  { "id": "6-B", "grade": 6, "section": "B" },
+  { "id": "7-A", "grade": 7, "section": "A" },
+  { "id": "7-B", "grade": 7, "section": "B" },
+  { "id": "8-A", "grade": 8, "section": "A" },
+  { "id": "8-B", "grade": 8, "section": "B" },
+  { "id": "9-A", "grade": 9, "section": "A" },
+  { "id": "9-B", "grade": 9, "section": "B" },
+  { "id": "10-A", "grade": 10, "section": "A" },
+  { "id": "10-B", "grade": 10, "section": "B" },
+  { "id": "11-A", "grade": 11, "section": "A" },
+  { "id": "12-A", "grade": 12, "section": "A" }
+]
