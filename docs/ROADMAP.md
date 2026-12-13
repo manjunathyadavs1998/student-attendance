@@ -36,7 +36,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 14 `feat/ui-store`: Zustand store for sidebar collapse, persisted (*Zustand, persist*)
 - [x] 15 `feat/header-brand`: logo tile + title/subtitle
 - [x] 16 `feat/header-notifications`: bell with unread dot
-- [ ] 17 `feat/header-user-menu`: Avatar + DropdownMenu (*Radix, controlled/uncontrolled*)
+- [x] 17 `feat/header-user-menu`: Avatar + DropdownMenu (*Radix, controlled/uncontrolled*)
 - [ ] 18 `feat/page-header`: reusable `PageHeader` ("Attendance Overview")
 - [ ] 19 `feat/error-boundary-404`: ErrorBoundary + NotFound route
 

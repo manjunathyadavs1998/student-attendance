@@ -2,13 +2,14 @@ import { GraduationCap } from 'lucide-react';
 import { Link } from 'react-router';
 import { cn } from '@/lib/utils';
 import { NotificationBell } from './NotificationBell';
+import { UserMenu } from './UserMenu';
 
 interface HeaderProps {
   /** Lets the parent decide placement (AppShell passes the grid span), as with shadcn components */
   className?: string;
 }
 
-/** Top bar. Left: the brand. Right: notifications (and the user menu in PR 17). */
+/** Top bar. Left: the brand. Right: notifications and the user menu. */
 export function Header({ className }: HeaderProps) {
   return (
     <header
@@ -37,6 +38,10 @@ export function Header({ className }: HeaderProps) {
       <div className="flex items-center gap-4">
         {/* Temporary: 1 mirrors the dot in the mockup. Real count comes with the API (Phase 2+). */}
         <NotificationBell unreadCount={1} />
+        {/* Thin divider between the bell and the user, as in the mockup */}
+        <div className="h-8 w-px bg-line" aria-hidden="true" />
+        {/* Temporary: hardcoded until there's a signed-in user */}
+        <UserMenu name="Admin" role="School Administrator" />
       </div>
     </header>
   );
