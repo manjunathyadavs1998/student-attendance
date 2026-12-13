@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint';
 
 // ESLint "flat config": an array of config objects, applied in order (later wins).
 export default defineConfig([
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'coverage', 'public/mockServiceWorker.js']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
