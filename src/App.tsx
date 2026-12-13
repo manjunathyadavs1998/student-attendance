@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router';
 import { PageHeader } from '@/components/common/PageHeader';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
+import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 // One entry per sidebar destination (PR 13). Paths are relative to "/".
@@ -48,6 +49,8 @@ export default function App() {
         {PLACEHOLDER_ROUTES.map(({ path, title }) => (
           <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
         ))}
+        {/* "*" matches any path no other route did; React Router ranks it last */}
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

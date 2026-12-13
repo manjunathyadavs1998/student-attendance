@@ -57,9 +57,11 @@ describe('App', () => {
     expect(screen.getByText('This page is coming soon.')).toBeInTheDocument();
   });
 
-  it('renders nothing for a path with no matching route (404 page arrives in PR 19)', () => {
+  it('renders the not-found page inside the shell for an unknown path', () => {
     renderAt('/does-not-exist');
 
-    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to dashboard' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('banner')).toBeInTheDocument();
   });
 });

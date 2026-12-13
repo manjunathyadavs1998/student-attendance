@@ -39,7 +39,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 17 `feat/header-user-menu`: Avatar + DropdownMenu (*Radix, controlled/uncontrolled*)
 - [x] 18 `feat/page-header`: reusable `PageHeader` ("Attendance Overview")
 - [x] 19a `feat/error-boundary`: ErrorBoundary around the routed page (*error boundaries, class component*)
-- [ ] 19b `feat/not-found`: NotFound route for unknown paths
+- [x] 19b `feat/not-found`: NotFound route for unknown paths
 
 ## Phase 2: Data layer (mock API)
 
