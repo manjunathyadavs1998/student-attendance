@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import App from './App';
@@ -27,8 +27,17 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Apply filters' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Reset filters' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Disabled' })).toBeDisabled();
-    // 7 buttons in the preview
-    expect(screen.getAllByRole('button')).toHaveLength(7);
+    // 7 buttons in the preview. `within` limits the search to <main>, so the header's
+    // notification button (and anything else in the shell) isn't counted.
+    expect(within(screen.getByRole('main')).getAllByRole('button')).toHaveLength(7);
+  });
+
+  it('shows the notifications bell in the header on every page', () => {
+    renderAt('/students');
+
+    expect(
+      within(screen.getByRole('banner')).getByRole('button', { name: /^Notifications/ }),
+    ).toBeInTheDocument();
   });
 
   // it.each runs the same test once per row
