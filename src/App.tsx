@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router';
+import { PageHeader } from '@/components/common/PageHeader';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
@@ -13,11 +14,11 @@ const PLACEHOLDER_ROUTES = [
   { path: 'settings', title: 'Settings' },
 ] as const;
 
-/** Temporary home page: the brand name + Button preview (replaced by the dashboard in Phase 4+). */
+/** Temporary home page: page title + Button preview (replaced by the dashboard in Phase 4+). */
 function HomePage() {
   return (
     <main className="space-y-6 p-8">
-      <h1 className="text-3xl font-bold tracking-tight">Attendly</h1>
+      <PageHeader title="Attendance Overview" />
 
       {/* Temporary preview of the Button variants (removed when the app shell lands) */}
       <div className="flex flex-wrap items-center gap-3">

@@ -14,11 +14,13 @@ function renderAt(path: string) {
 }
 
 describe('App', () => {
-  it('renders the brand heading at /', () => {
+  it('renders the Attendance Overview page title at /', () => {
     renderAt('/');
 
     // getByRole finds elements the way assistive technology does: by role + accessible name
-    expect(screen.getByRole('heading', { level: 1, name: 'Attendly' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Attendance Overview' }),
+    ).toBeInTheDocument();
   });
 
   it('renders the Button preview at / (temporary, removed with the app shell)', () => {
