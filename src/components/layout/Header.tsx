@@ -1,17 +1,21 @@
 import { GraduationCap } from 'lucide-react';
 import { Link } from 'react-router';
 import { cn } from '@/lib/utils';
+import { NotificationBell } from './NotificationBell';
 
 interface HeaderProps {
   /** Lets the parent decide placement (AppShell passes the grid span), as with shadcn components */
   className?: string;
 }
 
-/** Top bar. Left: the brand (this PR). Notifications and the user menu join in PRs 16–17. */
+/** Top bar. Left: the brand. Right: notifications (and the user menu in PR 17). */
 export function Header({ className }: HeaderProps) {
   return (
     <header
-      className={cn('flex h-20 items-center rounded-2xl bg-surface px-6 shadow-card', className)}
+      className={cn(
+        'flex h-20 items-center justify-between rounded-2xl bg-surface px-6 shadow-card',
+        className,
+      )}
     >
       {/* The whole brand is one link back to the dashboard. The aria-label says where it goes
           and still contains the visible word "Attendly" (WCAG "label in name"). */}
@@ -29,6 +33,11 @@ export function Header({ className }: HeaderProps) {
           <span className="text-sm text-t2">Student Attendance System</span>
         </span>
       </Link>
+
+      <div className="flex items-center gap-4">
+        {/* Temporary: 1 mirrors the dot in the mockup. Real count comes with the API (Phase 2+). */}
+        <NotificationBell unreadCount={1} />
+      </div>
     </header>
   );
 }
