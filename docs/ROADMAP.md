@@ -43,7 +43,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 ## Phase 2: Data layer (mock API)
 
-- [ ] 20 `feat/domain-types`: `Student`, `ClassRoom`, `AttendanceRecord`, `AttendanceStatus`, DTOs
+- [x] 20 `feat/domain-types`: `Student`, `ClassRoom`, `AttendanceRecord`, `AttendanceStatus`, DTOs
 - [ ] 21 `feat/mock-data-seed`: `mocks/data/classes.json`, `students.json`
 - [ ] 22 `feat/mock-attendance-gen`: deterministic attendance generator (seeded) for the last 30 days
 - [ ] 23 `chore/msw-setup`: MSW worker, start only in dev (*async bootstrap*)
