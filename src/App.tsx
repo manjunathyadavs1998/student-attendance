@@ -4,6 +4,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
 import { useClasses } from '@/features/classes/api/useClasses';
 import { ClassSectionFilter } from '@/features/filters/components/ClassSectionFilter';
+import { StudentSearch } from '@/features/filters/components/StudentSearch';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
@@ -26,7 +27,10 @@ function HomePage() {
       <PageHeader title="Attendance Overview" />
       <div className="flex flex-wrap items-end gap-5 rounded-2xl bg-surface p-4 shadow-card">
         {classes.data ? (
-          <ClassSectionFilter rooms={classes.data} />
+          <>
+            <ClassSectionFilter rooms={classes.data} />
+            <StudentSearch />
+          </>
         ) : classes.isError ? (
           <Button variant="outline" onClick={() => classes.refetch()}>
             Retry loading classes
