@@ -61,7 +61,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 32 `feat/filter-class-section`: shadcn Select, wired to the draft filters
 - [x] 33 `feat/filter-student-search`: Popover + Command combobox (*useDeferredValue*)
 - [x] 34 `feat/use-debounce`: `useDebounce` hook + test (*custom hooks, useEffect cleanup*)
-- [ ] 35 `feat/filter-date-range`: Calendar range picker in a Popover (*date-fns*)
+- [x] 35 `feat/filter-date-range`: Calendar range picker in a Popover (*date-fns*)
 - [ ] 36 `feat/filter-status`: status select
 - [ ] 37 `feat/filter-actions`: Apply / Reset buttons + FilterBar layout (*useId for labels*)
 

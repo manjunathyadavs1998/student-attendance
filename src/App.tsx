@@ -4,6 +4,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
 import { useClasses } from '@/features/classes/api/useClasses';
 import { ClassSectionFilter } from '@/features/filters/components/ClassSectionFilter';
+import { DateRangeFilter } from '@/features/filters/components/DateRangeFilter';
 import { StudentSearch } from '@/features/filters/components/StudentSearch';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
@@ -30,6 +31,7 @@ function HomePage() {
           <>
             <ClassSectionFilter rooms={classes.data} />
             <StudentSearch />
+            <DateRangeFilter />
           </>
         ) : classes.isError ? (
           <Button variant="outline" onClick={() => classes.refetch()}>
@@ -43,7 +45,7 @@ function HomePage() {
       </div>
 
       {/* Temporary preview of the Button variants (removed when the app shell lands) */}
-      <div className="flex flex-wrap items-center gap-3">
+      <div role="group" aria-label="Button preview" className="flex flex-wrap items-center gap-3">
         <Button>Apply filters</Button>
         <Button variant="outline">Reset filters</Button>
         <Button variant="secondary">Secondary</Button>
