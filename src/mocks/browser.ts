@@ -1,4 +1,5 @@
 import { setupWorker } from 'msw/browser';
+import { attendanceRecordHandlers } from './handlers/attendance-records';
 import { attendanceStatsHandlers } from './handlers/attendance-stats';
 import { classStudentHandlers } from './handlers/classes-students';
 
@@ -7,4 +8,8 @@ import { classStudentHandlers } from './handlers/classes-students';
  * which intercepts the page's fetch calls and answers them with our handlers instead of the
  * network, so the app talks to what looks like a real backend.
  */
-export const worker = setupWorker(...classStudentHandlers, ...attendanceStatsHandlers);
+export const worker = setupWorker(
+  ...classStudentHandlers,
+  ...attendanceStatsHandlers,
+  ...attendanceRecordHandlers,
+);
