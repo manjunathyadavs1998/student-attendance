@@ -50,7 +50,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 24 `feat/msw-classes-students`: handlers `GET /api/classes`, `GET /api/students`
 - [x] 25 `feat/msw-attendance-stats`: handlers for summary, trend, class-wise, breakdown
 - [x] 26 `feat/msw-attendance-records`: records (filter, sort, paginate) + at-risk
-- [ ] 27 `feat/api-client`: fetch wrapper, `ApiError`, `VITE_API_URL`, `.env.example`
+- [x] 27 `feat/api-client`: fetch wrapper, `ApiError`, `VITE_API_URL`, `.env.example`
 - [ ] 28 `feat/query-client`: TanStack Query provider + devtools (*context providers*)
 - [ ] 29 `feat/query-keys-classes`: query-key factory + `useClasses` (*useQuery*)
 
