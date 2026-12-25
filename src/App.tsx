@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router';
 import { PageHeader } from '@/components/common/PageHeader';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
+import { useClasses } from '@/features/classes/api/useClasses';
+import { ClassSectionFilter } from '@/features/filters/components/ClassSectionFilter';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
@@ -17,9 +19,24 @@ const PLACEHOLDER_ROUTES = [
 
 /** Temporary home page: page title + Button preview (replaced by the dashboard in Phase 4+). */
 function HomePage() {
+  const classes = useClasses();
+
   return (
     <main className="space-y-6 p-8">
       <PageHeader title="Attendance Overview" />
+      <div className="flex flex-wrap items-end gap-5 rounded-2xl bg-surface p-4 shadow-card">
+        {classes.data ? (
+          <ClassSectionFilter rooms={classes.data} />
+        ) : classes.isError ? (
+          <Button variant="outline" onClick={() => classes.refetch()}>
+            Retry loading classes
+          </Button>
+        ) : (
+          <span role="status" className="text-sm text-t2">
+            Loading classes…
+          </span>
+        )}
+      </div>
 
       {/* Temporary preview of the Button variants (removed when the app shell lands) */}
       <div className="flex flex-wrap items-center gap-3">
