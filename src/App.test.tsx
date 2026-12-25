@@ -1,19 +1,70 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { getResponse } from 'msw';
+import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { store } from '@/app/store';
+import { reset } from '@/features/filters/filters.slice';
+import { classStudentHandlers } from '@/mocks/handlers/classes-students';
 import App from './App';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  store.dispatch(reset());
+});
 
 // Tests have no browser URL, so MemoryRouter keeps the "current location" in memory.
 // `initialEntries` is the URL we pretend the user is on.
 function renderAt(path: string) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  vi.stubEnv('VITE_API_URL', '/api');
+  vi.stubGlobal('fetch', async (url: URL) => getResponse(classStudentHandlers, new Request(url)));
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+    <Provider store={store}>
+      <QueryClientProvider client={client}>
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>
+      </QueryClientProvider>
+    </Provider>,
   );
 }
 
 describe('App', () => {
+  it('edits the draft classroom and falls back to a valid section when changing grades', async () => {
+    // Radix scrolls the focused option into view, which jsdom doesn't implement.
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = vi.fn();
+    onTestFinished(() => {
+      HTMLElement.prototype.scrollIntoView = original;
+    });
+    const user = userEvent.setup();
+    renderAt('/');
+    const grade = await screen.findByRole('combobox', { name: 'Class' });
+    const section = screen.getByRole('combobox', { name: 'Section' });
+
+    async function choose(trigger: HTMLElement, name: string) {
+      trigger.focus();
+      await user.keyboard('{Enter}');
+      await user.click(await screen.findByRole('option', { name }));
+    }
+
+    await choose(grade, 'Class 10');
+    await choose(section, 'Section B');
+    expect(store.getState().filters).toEqual({
+      draft: { classId: '10-B', section: 'B' },
+      applied: {},
+    });
+    await choose(grade, 'Class 11');
+    expect(section).toHaveTextContent('Section A');
+    expect(store.getState().filters.draft.classId).toBe('11-A');
+    await choose(grade, 'All classes');
+    expect(store.getState().filters.draft).toEqual({});
+  });
+
   it('renders the Attendance Overview page title at /', () => {
     renderAt('/');
 
