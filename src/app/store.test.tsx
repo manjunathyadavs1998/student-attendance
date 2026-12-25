@@ -1,23 +1,42 @@
-import { renderHook } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { Provider } from 'react-redux';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
+import {
+  apply,
+  reset,
+  selectAppliedFilters,
+  selectDraftFilters,
+  updateDraft,
+} from '@/features/filters/filters.slice';
 import { store, useAppDispatch, useAppSelector } from './store';
 
 function Wrapper({ children }: { children: ReactNode }) {
   return <Provider store={store}>{children}</Provider>;
 }
 
-it('reads the same store through the typed selector and dispatch hooks', () => {
+afterEach(() => {
+  store.dispatch(reset());
+});
+
+it('exposes draft changes to controls before applying them to queries', () => {
   const { result } = renderHook(
     () => ({
       dispatch: useAppDispatch(),
-      keys: useAppSelector((state) => Object.keys(state).join(',')),
+      draft: useAppSelector(selectDraftFilters),
+      applied: useAppSelector(selectAppliedFilters),
     }),
     { wrapper: Wrapper },
   );
 
-  const state = result.current.dispatch((_dispatch, getState) => getState());
-  expect(state).toBe(store.getState());
-  expect(result.current.keys).toBe(Object.keys(state).join(','));
+  act(() => {
+    result.current.dispatch(updateDraft({ section: 'B' }));
+  });
+  expect(result.current.draft).toEqual({ section: 'B' });
+  expect(result.current.applied).toEqual({});
+
+  act(() => {
+    result.current.dispatch(apply());
+  });
+  expect(result.current.applied).toEqual({ section: 'B' });
 });

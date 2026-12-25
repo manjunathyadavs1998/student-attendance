@@ -1,10 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
+import { filtersReducer } from '@/features/filters/filters.slice';
 
 export const store = configureStore({
-  // Keep state stable until item 31 registers the dashboard filters reducer.
-  // An empty reducer map would trigger Redux's missing-reducer warning.
-  reducer: (state = {}) => state,
+  reducer: { filters: filtersReducer },
 });
 
 export type RootState = ReturnType<typeof store.getState>;
