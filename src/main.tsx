@@ -1,7 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';
 import { QueryProvider } from '@/app/QueryProvider';
+import { store } from '@/app/store';
 import App from './App.tsx';
 // Imported once at the entry point; Vite injects it (HMR in dev, a hashed .css file in build).
 import '@/styles/index.css';
@@ -28,13 +30,14 @@ async function enableMocking() {
 void enableMocking().then(() => {
   createRoot(rootElement).render(
     <StrictMode>
-      {/* BrowserRouter = history-API routing (real URLs like /students, no #). It provides the
-        routing context that <Routes>, <Link> and the navigation hooks read from. */}
-      <QueryProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </QueryProvider>
+      <Provider store={store}>
+        <QueryProvider>
+          {/* BrowserRouter provides the routing context for Routes, Link and navigation hooks. */}
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </QueryProvider>
+      </Provider>
     </StrictMode>,
   );
 });
