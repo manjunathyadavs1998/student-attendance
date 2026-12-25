@@ -6,7 +6,7 @@ import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { store } from '@/app/store';
-import { reset } from '@/features/filters/filters.slice';
+import { reset, updateDraft } from '@/features/filters/filters.slice';
 import { classStudentHandlers } from '@/mocks/handlers/classes-students';
 import App from './App';
 
@@ -34,13 +34,47 @@ function renderAt(path: string) {
 }
 
 describe('App', () => {
-  it('edits the draft classroom and falls back to a valid section when changing grades', async () => {
-    // Radix scrolls the focused option into view, which jsdom doesn't implement.
+  function setupDropdowns() {
+    // Radix and Command rely on browser layout APIs missing in jsdom.
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
     const original = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = vi.fn();
     onTestFinished(() => {
       HTMLElement.prototype.scrollIntoView = original;
     });
+  }
+
+  it('searches the draft classroom by name or roll number and clears a selection', async () => {
+    setupDropdowns();
+    store.dispatch(updateDraft({ classId: '6-A', section: 'A' }));
+    const user = userEvent.setup();
+    renderAt('/');
+    const trigger = await screen.findByRole('combobox', { name: /Student name/ });
+    await user.click(trigger);
+    const search = screen.getByPlaceholderText('Name or roll number');
+    await user.type(search, 'arjun');
+    expect(await screen.findByText('Arjun Patel')).toBeVisible();
+    expect(screen.queryByText('Arjun Iyer')).not.toBeInTheDocument();
+    await user.clear(search);
+    await user.type(search, 'stu-1002');
+    await user.click(await screen.findByText('Kabir Verma'));
+    expect(trigger).toHaveTextContent('Kabir Verma');
+    expect(store.getState().filters.draft.studentId).toBe('s002');
+    expect(store.getState().filters.applied).toEqual({});
+    await user.click(trigger);
+    await user.click(await screen.findByRole('option', { name: 'All students' }));
+    expect(store.getState().filters.draft).toEqual({ classId: '6-A', section: 'A' });
+  });
+
+  it('edits the draft classroom and falls back to a valid section when changing grades', async () => {
+    setupDropdowns();
     const user = userEvent.setup();
     renderAt('/');
     const grade = await screen.findByRole('combobox', { name: 'Class' });
