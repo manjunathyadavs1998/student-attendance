@@ -99,6 +99,35 @@ describe('App', () => {
     expect(store.getState().filters.draft).toEqual({});
   });
 
+  it('saves complete local date ranges, cancels partial edits and clears dates', async () => {
+    setupDropdowns();
+    const user = userEvent.setup();
+    store.dispatch(updateDraft({ from: '2026-12-01', to: '2026-12-09', section: 'A' }));
+    renderAt('/');
+    const trigger = await screen.findByRole('button', { name: 'Date range' });
+    const day = (n: string) => within(screen.getByRole('grid')).getByText(n);
+    await user.click(trigger);
+    await user.click(day('12'));
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveTextContent('Dec 01, 2026 – Dec 09, 2026');
+
+    await user.click(trigger);
+    await user.click(day('12'));
+    await user.click(day('18'));
+    expect(store.getState().filters).toEqual({
+      draft: { from: '2026-12-12', to: '2026-12-18', section: 'A' },
+      applied: {},
+    });
+    await user.click(trigger);
+    await user.click(day('14'));
+    await user.click(day('14'));
+    expect(trigger).toHaveTextContent('Dec 14, 2026 – Dec 14, 2026');
+    await user.click(trigger);
+    await user.click(screen.getByRole('button', { name: 'Clear dates' }));
+    expect(trigger).toHaveTextContent('All dates');
+    expect(store.getState().filters.draft).toStrictEqual({ section: 'A' });
+  });
+
   it('renders the Attendance Overview page title at /', () => {
     renderAt('/');
 
@@ -114,9 +143,8 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Apply filters' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Reset filters' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Disabled' })).toBeDisabled();
-    // 7 buttons in the preview. `within` limits the search to <main>, so the header's
-    // notification button (and anything else in the shell) isn't counted.
-    expect(within(screen.getByRole('main')).getAllByRole('button')).toHaveLength(7);
+    const preview = screen.getByRole('group', { name: 'Button preview' });
+    expect(within(preview).getAllByRole('button')).toHaveLength(7);
   });
 
   it('shows the notifications bell in the header on every page', () => {
