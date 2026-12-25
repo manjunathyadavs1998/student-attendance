@@ -163,14 +163,41 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the Button preview at / (temporary, removed with the app shell)', () => {
+  it('applies a draft, keeps later edits separate and resets both sets of filters', async () => {
+    setupDropdowns();
+    const user = userEvent.setup();
+    const draft = {
+      classId: '6-A',
+      section: 'A',
+      studentId: 's001',
+      from: '2026-12-01',
+      to: '2026-12-09',
+      status: 'late',
+    } as const;
+    store.dispatch(updateDraft(draft));
     renderAt('/');
+    const bar = within(await screen.findByRole('group', { name: 'Attendance filters' }));
+    await user.click(bar.getByRole('button', { name: 'Apply filters' }));
+    expect(store.getState().filters.applied).toEqual(draft);
 
-    expect(screen.getByRole('button', { name: 'Apply filters' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Reset filters' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Disabled' })).toBeDisabled();
-    const preview = screen.getByRole('group', { name: 'Button preview' });
-    expect(within(preview).getAllByRole('button')).toHaveLength(7);
+    const status = bar.getByRole('combobox', { name: 'Attendance status' });
+    status.focus();
+    await user.keyboard('{Enter}');
+    await user.click(await screen.findByRole('option', { name: 'Present' }));
+    expect(store.getState().filters.draft.status).toBe('present');
+    expect(store.getState().filters.applied).toEqual(draft);
+
+    await user.click(bar.getByRole('button', { name: 'Reset filters' }));
+    expect(store.getState().filters).toEqual({ draft: {}, applied: {} });
+    for (const label of [
+      'All classes',
+      'All sections',
+      'All students',
+      'All dates',
+      'All statuses',
+    ]) {
+      expect(bar.getByText(label)).toBeVisible();
+    }
   });
 
   it('shows the notifications bell in the header on every page', () => {
