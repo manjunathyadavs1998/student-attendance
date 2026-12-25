@@ -56,7 +56,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 ## Phase 3: Filters (Redux Toolkit)
 
-- [ ] 30 `feat/redux-store`: `configureStore`, Provider, typed `useAppDispatch`/`useAppSelector`
+- [x] 30 `feat/redux-store`: `configureStore`, Provider, typed `useAppDispatch`/`useAppSelector`
 - [ ] 31 `feat/filters-slice`: draft vs applied filters, `apply`/`reset` actions + tests (*reducers, immutability*)
 - [ ] 32 `feat/filter-class-section`: shadcn Select, wired to the draft filters
 - [ ] 33 `feat/filter-student-search`: Popover + Command combobox (*useDeferredValue*)
