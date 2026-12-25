@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useClasses } from '@/features/classes/api/useClasses';
 import { ClassSectionFilter } from '@/features/filters/components/ClassSectionFilter';
 import { DateRangeFilter } from '@/features/filters/components/DateRangeFilter';
+import { StatusFilter } from '@/features/filters/components/StatusFilter';
 import { StudentSearch } from '@/features/filters/components/StudentSearch';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
@@ -32,6 +33,7 @@ function HomePage() {
             <ClassSectionFilter rooms={classes.data} />
             <StudentSearch />
             <DateRangeFilter />
+            <StatusFilter />
           </>
         ) : classes.isError ? (
           <Button variant="outline" onClick={() => classes.refetch()}>

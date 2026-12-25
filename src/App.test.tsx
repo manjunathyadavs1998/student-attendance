@@ -128,6 +128,32 @@ describe('App', () => {
     expect(store.getState().filters.draft).toStrictEqual({ section: 'A' });
   });
 
+  it('changes only the draft status and removes it when All statuses is selected', async () => {
+    setupDropdowns();
+    const user = userEvent.setup();
+    store.dispatch(updateDraft({ section: 'B' }));
+    renderAt('/');
+    const trigger = await screen.findByRole('combobox', { name: 'Attendance status' });
+    expect(trigger).toHaveTextContent('All statuses');
+
+    async function choose(name: string) {
+      trigger.focus();
+      await user.keyboard('{Enter}');
+      await user.click(await screen.findByRole('option', { name }));
+      expect(trigger).toHaveTextContent(name);
+    }
+
+    for (const name of ['Present', 'Absent', 'Late']) {
+      await choose(name);
+      expect(store.getState().filters).toEqual({
+        draft: { section: 'B', status: name.toLowerCase() },
+        applied: {},
+      });
+    }
+    await choose('All statuses');
+    expect(store.getState().filters.draft).toStrictEqual({ section: 'B' });
+  });
+
   it('renders the Attendance Overview page title at /', () => {
     renderAt('/');
 
