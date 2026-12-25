@@ -67,7 +67,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 ## Phase 4: KPI cards
 
-- [ ] 38 `feat/stat-card`: `StatCard` with icon tile, value, caption (*props, cva variants*)
+- [x] 38 `feat/stat-card`: `StatCard` with icon tile, value, caption (*props, cva variants*)
 - [ ] 39 `feat/sparkline`: tiny Recharts bar sparkline
 - [ ] 40 `feat/summary-query`: `useAttendanceSummary(filters)` (*query keys with params*)
 - [ ] 41 `feat/kpi-row`: four KPI cards wired to data
