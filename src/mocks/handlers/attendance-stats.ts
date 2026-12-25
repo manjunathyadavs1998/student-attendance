@@ -23,28 +23,36 @@ function pct(count: number, total: number) {
   return total ? (count / total) * 100 : 0;
 }
 
-function aggregate(request: Request) {
-  const params = new URL(request.url).searchParams;
-  const { classId, section, studentId, from, to, status } = Object.fromEntries(params);
+export function attendanceWindow() {
   // Use the local calendar date even when UTC is still on the previous day.
   const now = new Date();
   const endDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
     .toISOString()
     .slice(0, 10);
-  const totals = emptyCounts();
-  const classIds = new Set<string>();
-  const byDay = new Map<string, Counts>();
-  const byGrade = new Map<number, Counts>();
-
   // Generate the entire roster first so filtering never changes the seeded statuses.
-  for (const record of generateAttendance(students, { endDate })) {
+  return generateAttendance(students, { endDate });
+}
+
+export function* matchingRecords(records: AttendanceRecord[], params: URLSearchParams) {
+  const { classId, section, studentId, from, to, status } = Object.fromEntries(params);
+  for (const record of records) {
     const room = studentClasses.get(record.studentId);
     if (!room || (classId && room.id !== classId) || (section && room.section !== section))
       continue;
     if (studentId && record.studentId !== studentId) continue;
     if ((from && record.date < from) || (to && record.date > to)) continue;
     if (status && record.status !== status) continue;
+    yield { record, room };
+  }
+}
 
+function aggregate(request: Request) {
+  const totals = emptyCounts();
+  const classIds = new Set<string>();
+  const byDay = new Map<string, Counts>();
+  const byGrade = new Map<number, Counts>();
+  const params = new URL(request.url).searchParams;
+  for (const { record, room } of matchingRecords(attendanceWindow(), params)) {
     classIds.add(room.id);
     const day = byDay.get(record.date) ?? emptyCounts();
     const grade = byGrade.get(room.grade) ?? emptyCounts();
