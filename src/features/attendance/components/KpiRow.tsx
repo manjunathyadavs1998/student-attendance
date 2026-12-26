@@ -3,6 +3,7 @@ import { Sparkline } from '@/components/common/Sparkline';
 import { StatCard } from '@/components/common/StatCard';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatNumber, formatPercent } from '@/lib/formatters';
 import type { AttendanceFilters, AttendanceSummary } from '@/types/api';
 import { useAttendanceSummary } from '../api/useAttendanceSummary';
 
@@ -65,7 +66,7 @@ export function KpiRow({ filters }: { filters: AttendanceFilters }) {
 }
 
 function KpiCards({ data }: { data: AttendanceSummary }) {
-  const classCount = `${data.classes} ${data.classes === 1 ? 'class' : 'classes'}`;
+  const classCount = `${formatNumber(data.classes)} ${data.classes === 1 ? 'class' : 'classes'}`;
 
   return (
     <section aria-label="Attendance summary" className={grid}>
@@ -79,8 +80,8 @@ function KpiCards({ data }: { data: AttendanceSummary }) {
             icon={icon}
             variant={key}
             title={title}
-            value={count.toLocaleString('en-US')}
-            caption={key === 'total' ? classCount : `${percent.toFixed(1)}% ${key}`}
+            value={formatNumber(count)}
+            caption={key === 'total' ? classCount : `${formatPercent(percent)} ${key}`}
             className="flex-wrap"
           >
             <Sparkline variant={key} values={data.spark[key]} />
