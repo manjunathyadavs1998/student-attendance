@@ -76,7 +76,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 ## Phase 5: Charts
 
-- [ ] 44 `feat/chart-card`: `ChartCard` wrapper (title, subtitle, body)
+- [x] 44 `feat/chart-card`: `ChartCard` wrapper (title, subtitle, body)
 - [ ] 45 `feat/chart-theme`: shadcn `chart.tsx` + colour config from tokens
 - [ ] 46 `feat/trend-chart`: Attendance Trend line chart (present vs absent %)
 - [ ] 47 `feat/trend-tooltip`: custom tooltip matching the design
