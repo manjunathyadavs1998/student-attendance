@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { store } from '@/app/store';
 import { reset, updateDraft } from '@/features/filters/filters.slice';
+import { attendanceStatsHandlers } from '@/mocks/handlers/attendance-stats';
 import { classStudentHandlers } from '@/mocks/handlers/classes-students';
 import App from './App';
 
@@ -21,7 +22,8 @@ afterEach(() => {
 function renderAt(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   vi.stubEnv('VITE_API_URL', '/api');
-  vi.stubGlobal('fetch', async (url: URL) => getResponse(classStudentHandlers, new Request(url)));
+  const handlers = [...classStudentHandlers, ...attendanceStatsHandlers];
+  vi.stubGlobal('fetch', async (url: URL) => getResponse(handlers, new Request(url)));
   return render(
     <Provider store={store}>
       <QueryClientProvider client={client}>
@@ -152,6 +154,38 @@ describe('App', () => {
     }
     await choose('All statuses');
     expect(store.getState().filters.draft).toStrictEqual({ section: 'B' });
+  });
+
+  it('updates all four metrics on Apply and restores the full summary on Reset', async () => {
+    const user = userEvent.setup();
+    store.dispatch(updateDraft({ classId: '6-A', status: 'present' }));
+    renderAt('/');
+    const summary = await screen.findByRole('region', { name: 'Attendance summary' });
+    expect(within(summary).getByText('12 classes')).toBeVisible();
+    expect(within(summary).getAllByRole('img')).toHaveLength(4);
+
+    await user.click(await screen.findByRole('button', { name: 'Apply filters' }));
+    expect(await screen.findByText('1 class')).toBeVisible();
+    const card = (name: string) => within(screen.getByRole('article', { name }));
+    expect(card('Present').getByText('100.0% present')).toBeVisible();
+    expect(card('Absent').getByText('0')).toBeVisible();
+    expect(card('Late').getByText('0')).toBeVisible();
+    expect(card('Total records').getByRole('img')).toHaveAccessibleName(/^Daily total counts/);
+
+    await user.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(await screen.findByText('12 classes')).toBeVisible();
+  });
+
+  it('shows zero counts without charts when no records match', async () => {
+    const user = userEvent.setup();
+    store.dispatch(updateDraft({ to: '2000-01-01' }));
+    renderAt('/');
+    await user.click(await screen.findByRole('button', { name: 'Apply filters' }));
+    expect(await screen.findByText('0 classes')).toBeVisible();
+    const summary = within(screen.getByRole('region', { name: 'Attendance summary' }));
+    expect(summary.getAllByText('0')).toHaveLength(4);
+    expect(summary.getByText('0.0% present')).toBeVisible();
+    expect(summary.queryByRole('img')).not.toBeInTheDocument();
   });
 
   it('renders the Attendance Overview page title at /', () => {

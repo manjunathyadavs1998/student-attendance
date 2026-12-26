@@ -70,7 +70,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 38 `feat/stat-card`: `StatCard` with icon tile, value, caption (*props, cva variants*)
 - [x] 39 `feat/sparkline`: tiny Recharts bar sparkline
 - [x] 40 `feat/summary-query`: `useAttendanceSummary(filters)` (*query keys with params*)
-- [ ] 41 `feat/kpi-row`: four KPI cards wired to data
+- [x] 41 `feat/kpi-row`: four KPI cards wired to data
 - [ ] 42 `feat/kpi-loading-error`: Skeleton + error/retry states (*isPending, isError, refetch*)
 - [ ] 43 `feat/number-format`: `formatNumber`/`formatPercent` with `Intl` + tests
 
