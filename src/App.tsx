@@ -1,9 +1,12 @@
 import { Route, Routes } from 'react-router';
+import { useAppSelector } from '@/app/store';
 import { PageHeader } from '@/components/common/PageHeader';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
+import { KpiRow } from '@/features/attendance/components/KpiRow';
 import { useClasses } from '@/features/classes/api/useClasses';
 import { FilterBar } from '@/features/filters/components/FilterBar';
+import { selectAppliedFilters } from '@/features/filters/filters.slice';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
@@ -19,6 +22,7 @@ const PLACEHOLDER_ROUTES = [
 
 function HomePage() {
   const classes = useClasses();
+  const filters = useAppSelector(selectAppliedFilters);
 
   return (
     <main className="space-y-4 px-2 py-1">
@@ -34,6 +38,7 @@ function HomePage() {
           Loading classes…
         </p>
       )}
+      <KpiRow filters={filters} />
     </main>
   );
 }
