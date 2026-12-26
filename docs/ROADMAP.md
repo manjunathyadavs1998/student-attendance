@@ -79,7 +79,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 44 `feat/chart-card`: `ChartCard` wrapper (title, subtitle, body)
 - [x] 45 `feat/chart-theme`: shadcn `chart.tsx` + colour config from tokens
 - [x] 46 `feat/trend-chart`: Attendance Trend line chart (present vs absent %)
-- [ ] 47 `feat/trend-tooltip`: custom tooltip matching the design
+- [x] 47 `feat/trend-tooltip`: custom tooltip matching the design
 - [ ] 48 `feat/classwise-chart`: bar chart, bars below threshold in coral (*derived data, useMemo*)
 - [ ] 49 `feat/breakdown-donut`: donut with centre label
 - [ ] 50 `feat/breakdown-legend`: legend with % and counts

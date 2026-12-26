@@ -3,7 +3,7 @@ import { format, parseISO } from 'date-fns';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 import { ChartCard } from '@/components/common/ChartCard';
 import { Button } from '@/components/ui/button';
-import { ChartContainer } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip } from '@/components/ui/chart';
 import { apiFetch } from '@/lib/api-client';
 import { formatPercent } from '@/lib/formatters';
 import type { AttendanceFilters, TrendPoint } from '@/types/api';
@@ -49,12 +49,49 @@ export function TrendChart({ filters }: { filters: AttendanceFilters }) {
   );
 }
 
+function TrendTooltip({ day }: { day: TrendPoint }) {
+  return (
+    <div
+      role="tooltip"
+      aria-live="polite"
+      className="space-y-1 rounded-lg border border-line bg-surface p-2 text-xs text-t1 shadow-card"
+    >
+      <time dateTime={day.date} className="block font-semibold">
+        {format(parseISO(day.date), 'MMM dd, yyyy')}
+      </time>
+      <dl className="space-y-1">
+        {series.map((key) => (
+          <div key={key} className="flex items-center justify-between gap-4">
+            <dt className="flex items-center gap-1.5">
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: attendanceChartConfig[key].color }}
+              />
+              {attendanceChartConfig[key].label}
+            </dt>
+            <dd className="font-medium tabular-nums">
+              {formatPercent(day[`${key}Pct`]).replace('.0%', '%')}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function TrendLines({ days }: { days: TrendPoint[] }) {
   return (
     <>
       <ChartContainer config={attendanceChartConfig} className="h-44 w-full aspect-auto">
         <LineChart data={days} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} />
+          <ChartTooltip
+            isAnimationActive={false}
+            content={({ active, label }) => {
+              const day = active && days.find((point) => point.date === label);
+              return day ? <TrendTooltip day={day} /> : null;
+            }}
+          />
           <XAxis
             dataKey="date"
             tickFormatter={(date) => format(parseISO(date), 'MMM dd')}
