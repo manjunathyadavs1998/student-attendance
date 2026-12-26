@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
 import { KpiRow } from '@/features/attendance/components/KpiRow';
+import { TrendChart } from '@/features/attendance/components/TrendChart';
 import { useClasses } from '@/features/classes/api/useClasses';
 import { FilterBar } from '@/features/filters/components/FilterBar';
 import { selectAppliedFilters } from '@/features/filters/filters.slice';
@@ -39,6 +40,9 @@ function HomePage() {
         </p>
       )}
       <KpiRow filters={filters} />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <TrendChart filters={filters} />
+      </div>
     </main>
   );
 }
