@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { store } from '@/app/store';
 import { reset, updateDraft } from '@/features/filters/filters.slice';
+import { attendanceRecordHandlers } from '@/mocks/handlers/attendance-records';
 import { attendanceStatsHandlers } from '@/mocks/handlers/attendance-stats';
 import { classStudentHandlers } from '@/mocks/handlers/classes-students';
 import App from './App';
@@ -22,7 +23,11 @@ afterEach(() => {
 function renderAt(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   vi.stubEnv('VITE_API_URL', '/api');
-  const handlers = [...classStudentHandlers, ...attendanceStatsHandlers];
+  const handlers = [
+    ...classStudentHandlers,
+    ...attendanceStatsHandlers,
+    ...attendanceRecordHandlers,
+  ];
   vi.stubGlobal('fetch', async (url: URL) => getResponse(handlers, new Request(url)));
   return render(
     <Provider store={store}>
@@ -62,11 +67,11 @@ describe('App', () => {
     await user.click(trigger);
     const search = screen.getByPlaceholderText('Name or roll number');
     await user.type(search, 'arjun');
-    expect(await screen.findByText('Arjun Patel')).toBeVisible();
-    expect(screen.queryByText('Arjun Iyer')).not.toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: /Arjun Patel/ })).toBeVisible();
+    expect(screen.queryByRole('option', { name: /Arjun Iyer/ })).not.toBeInTheDocument();
     await user.clear(search);
     await user.type(search, 'stu-1002');
-    await user.click(await screen.findByText('Kabir Verma'));
+    await user.click(await screen.findByRole('option', { name: /Kabir Verma/ }));
     expect(trigger).toHaveTextContent('Kabir Verma');
     expect(store.getState().filters.draft.studentId).toBe('s002');
     expect(store.getState().filters.applied).toEqual({});
@@ -182,6 +187,7 @@ describe('App', () => {
     renderAt('/');
     await user.click(await screen.findByRole('button', { name: 'Apply filters' }));
     expect(await screen.findByText('0 classes')).toBeVisible();
+    expect(await screen.findByText('No matching records.')).toBeVisible();
     const summary = within(screen.getByRole('region', { name: 'Attendance summary' }));
     expect(summary.getAllByText('0')).toHaveLength(4);
     expect(summary.getByText('0.0% present')).toBeVisible();
