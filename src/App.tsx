@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { BreakdownDonut } from '@/features/attendance/components/BreakdownDonut';
 import { ClassWiseChart } from '@/features/attendance/components/ClassWiseChart';
 import { KpiRow } from '@/features/attendance/components/KpiRow';
+import { RecordsTable } from '@/features/attendance/components/RecordsTable';
 import { TrendChart } from '@/features/attendance/components/TrendChart';
 import { useClasses } from '@/features/classes/api/useClasses';
 import { FilterBar } from '@/features/filters/components/FilterBar';
@@ -47,6 +48,7 @@ function HomePage() {
         <ClassWiseChart filters={filters} />
         <BreakdownDonut filters={filters} />
       </div>
+      <RecordsTable key={JSON.stringify(filters)} filters={filters} />
     </main>
   );
 }
