@@ -82,7 +82,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 47 `feat/trend-tooltip`: custom tooltip matching the design
 - [x] 48 `feat/classwise-chart`: bar chart, bars below threshold in coral (*derived data, useMemo*)
 - [x] 49 `feat/breakdown-donut`: donut with centre label
-- [ ] 50 `feat/breakdown-legend`: legend with % and counts
+- [x] 50 `feat/breakdown-legend`: legend with % and counts
 
 ## Phase 6: Student records table
 
