@@ -114,10 +114,16 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 ## Phase 9: More pages (practise mutations and forms)
 
-- [ ] 70+ Students page: list + add/edit with react-hook-form + zod (*useActionState, useFormStatus*)
-- [ ] Mark-attendance page: per-row present/absent/late (*useMutation, optimistic updates, useOptimistic*)
-- [ ] Classes, Reports, Settings pages (*useContext for a settings context*)
-- [ ] Swap MSW for the real local backend (designed separately)
+- [x] 70 `feat/students-page`: student roster, search and form dependencies
+- [ ] 71 `feat/school-writes`: validate student edits and daily marks
+- [ ] 72 `feat/student-form`: add/edit with react-hook-form + zod (*useActionState, useFormStatus*)
+- [ ] 73 `feat/mark-attendance`: per-row present/absent/late (*useMutation, optimistic updates, useOptimistic*)
+- [ ] 74 `feat/classes-page`: classroom rosters
+- [ ] 75 `feat/reports`: filtered reports and analytics
+- [ ] 76 `feat/settings`: attendance preferences (*useContext*)
+- [ ] 77 `refactor/school-queries`: share read logic with the local server
+- [ ] 78 `feat/local-api`: swap browser MSW for the persistent local backend
+- [ ] 79 `docs/local-workflow`: document and verify the local development workflow
 
 ---
 
