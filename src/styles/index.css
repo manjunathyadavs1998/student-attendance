@@ -41,6 +41,12 @@
     --late: 245 180 60;
     --late-strong: 161 98 7;
 
+    /* Student identities use their own palette, independent of attendance status. */
+    --avatar-1: 164 65 40;
+    --avatar-2: 29 85 166;
+    --avatar-3: 105 58 167;
+    --avatar-4: 12 106 106;
+
     /* shape: shadcn/ui components derive their radii from this */
     --radius: 0.75rem;
 
