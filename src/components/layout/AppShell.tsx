@@ -18,7 +18,7 @@ export function AppShell() {
   const { pathname } = useLocation();
 
   return (
-    <div className="grid h-full grid-cols-[5rem_1fr] grid-rows-[auto_1fr] gap-4 p-4">
+    <div className="grid h-dvh grid-cols-[5rem_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-4 p-4">
       <Header className="col-span-2" />
 
       <Sidebar />

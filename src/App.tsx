@@ -44,13 +44,15 @@ function HomePage() {
         </p>
       )}
       <KpiRow filters={filters} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1.05fr)_minmax(0,1fr)]">
         <TrendChart filters={filters} />
         <ClassWiseChart filters={filters} />
         <BreakdownDonut filters={filters} />
       </div>
-      <RecordsTable key={JSON.stringify(filters)} filters={filters} />
-      <AtRiskCard />
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)]">
+        <RecordsTable key={JSON.stringify(filters)} filters={filters} />
+        <AtRiskCard />
+      </div>
     </main>
   );
 }
