@@ -106,7 +106,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 ## Phase 8: Dashboard assembly & polish
 
 - [x] 64 `feat/dashboard-grid`: responsive grid matching the design
-- [ ] 65 `feat/use-media-query`: `useMediaQuery` (*useSyncExternalStore*)
+- [x] 65 `feat/use-media-query`: `useMediaQuery` (*useSyncExternalStore*)
 - [ ] 66 `feat/mobile-sidebar`: Sheet-based sidebar on small screens
 - [ ] 67 `feat/dark-theme`: dark tokens + toggle in Zustand (*useLayoutEffect to avoid flash*)
 - [ ] 68 `perf/lazy-routes`: `React.lazy` + `Suspense` per route
