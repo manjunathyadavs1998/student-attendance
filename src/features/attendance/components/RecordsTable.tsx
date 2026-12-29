@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useReducer, useState } from 'react';
+import type { RecordsQuery } from '@/types/api';
 import { Search } from 'lucide-react';
 import { useDebounce } from '@/hooks/useDebounce';
 import { format, parseISO } from 'date-fns';
@@ -17,10 +18,33 @@ import { formatPercent } from '@/lib/formatters';
 import type { AttendanceFilters } from '@/types/api';
 import { useAttendanceRecords } from '../api/useAttendanceRecords';
 
+type Sort = NonNullable<RecordsQuery['sort']>;
+const sortOptions: Record<Sort, string> = {
+  'date:desc': 'Newest first',
+  'date:asc': 'Oldest first',
+  'student:asc': 'Name A–Z',
+  'student:desc': 'Name Z–A',
+  'class:asc': 'Class ↑',
+  'class:desc': 'Class ↓',
+  'status:asc': 'Status A–Z',
+  'status:desc': 'Status Z–A',
+  'attendance:asc': 'Lowest attendance',
+  'attendance:desc': 'Highest attendance',
+};
+
+interface TableState {
+  sort: Sort;
+}
+
+function tableReducer(state: TableState, changes: Partial<TableState>): TableState {
+  return { ...state, ...changes };
+}
+
 export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
   const [search, setSearch] = useState('');
   const q = useDebounce(search.trim());
-  const query = useAttendanceRecords({ ...filters, q: q || undefined });
+  const [state, update] = useReducer(tableReducer, { sort: 'date:desc' });
+  const query = useAttendanceRecords({ ...filters, ...state, q: q || undefined });
   const rows = query.data?.items;
   return (
     <section
@@ -40,6 +64,18 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
             onChange={(event) => setSearch(event.target.value)}
           />
         </label>
+        <select
+          aria-label="Sort records by"
+          className="h-10 rounded-md border border-line bg-surface px-2 text-sm"
+          value={state.sort}
+          onChange={(event) => update({ sort: event.target.value as Sort })}
+        >
+          {Object.entries(sortOptions).map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
+        </select>
       </div>
       {query.isPending && <p role="status">Loading records…</p>}
       {query.isError && (
