@@ -252,9 +252,12 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
+  it('opens Students', async () => {
+    renderAt('/students');
+    expect(await screen.findByRole('heading', { name: 'Students', level: 1 })).toBeVisible();
+  });
   // it.each runs the same test once per row
   it.each([
-    ['/students', 'Students'],
     ['/classes', 'Classes'],
     ['/attendance', 'Attendance'],
     ['/analytics', 'Analytics'],

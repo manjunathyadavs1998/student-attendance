@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppShell } from '@/components/layout/AppShell';
 
+const StudentsPage = lazy(() => import('@/pages/StudentsPage'));
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const PlaceholderPage = lazy(() =>
   import('@/pages/PlaceholderPage').then((module) => ({ default: module.PlaceholderPage })),
@@ -11,7 +12,6 @@ const NotFoundPage = lazy(() =>
 );
 
 const PLACEHOLDER_ROUTES = [
-  { path: 'students', title: 'Students' },
   { path: 'classes', title: 'Classes' },
   { path: 'attendance', title: 'Attendance' },
   { path: 'analytics', title: 'Analytics' },
@@ -24,6 +24,7 @@ export default function App() {
     <Routes>
       <Route element={<AppShell />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="students" element={<StudentsPage />} />
         {/* Routes can be generated from data: `key` is required on list items, as in any .map() */}
         {PLACEHOLDER_ROUTES.map(({ path, title }) => (
           <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
