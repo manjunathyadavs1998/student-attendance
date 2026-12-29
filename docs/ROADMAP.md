@@ -101,7 +101,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 - [x] 61 `feat/at-risk-query`: `useAtRiskStudents(threshold)`
 - [x] 62 `feat/at-risk-item`: avatar + name + class + progress bar + %
-- [ ] 63 `feat/at-risk-card`: list card with empty state
+- [x] 63 `feat/at-risk-card`: list card with empty state
 
 ## Phase 8: Dashboard assembly & polish
 
