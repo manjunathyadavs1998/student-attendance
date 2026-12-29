@@ -25,11 +25,31 @@ const NAV_ITEMS: { to: string; label: string; icon: LucideIcon }[] = [
 ];
 
 /** Icon rail: one NavLink per page; the link for the current URL gets the dark active tile. */
-export function Sidebar() {
+export function Sidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
+  if (onNavigate)
+    return (
+      <nav aria-label="Main">
+        <ul className="space-y-1">
+          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={to === '/'}
+                onClick={onNavigate}
+                className="flex items-center gap-3 rounded-md px-4 py-3 text-t2 hover:bg-surface-2 aria-[current=page]:bg-nav-active aria-[current=page]:text-surface"
+              >
+                <Icon aria-hidden="true" className="size-5" />
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    );
   return (
     <aside
       aria-label="Sidebar"
-      className="flex flex-col items-center rounded-2xl bg-surface p-3 shadow-card"
+      className="flex flex-col items-center overflow-y-auto rounded-2xl bg-surface p-3 shadow-card"
     >
       {/* One provider shares the hover-delay settings between tooltips. When tooltips are used
           outside the sidebar, move it up to the app root (main.tsx). */}

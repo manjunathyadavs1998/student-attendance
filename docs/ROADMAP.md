@@ -107,7 +107,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 - [x] 64 `feat/dashboard-grid`: responsive grid matching the design
 - [x] 65 `feat/use-media-query`: `useMediaQuery` (*useSyncExternalStore*)
-- [ ] 66 `feat/mobile-sidebar`: Sheet-based sidebar on small screens
+- [x] 66 `feat/mobile-sidebar`: Sheet-based sidebar on small screens
 - [ ] 67 `feat/dark-theme`: dark tokens + toggle in Zustand (*useLayoutEffect to avoid flash*)
 - [ ] 68 `perf/lazy-routes`: `React.lazy` + `Suspense` per route
 - [ ] 69 `a11y/pass`: focus rings, aria labels, keyboard checks
