@@ -3,6 +3,7 @@ import { useAppSelector } from '@/app/store';
 import { PageHeader } from '@/components/common/PageHeader';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
+import { BreakdownDonut } from '@/features/attendance/components/BreakdownDonut';
 import { ClassWiseChart } from '@/features/attendance/components/ClassWiseChart';
 import { KpiRow } from '@/features/attendance/components/KpiRow';
 import { TrendChart } from '@/features/attendance/components/TrendChart';
@@ -44,6 +45,7 @@ function HomePage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <TrendChart filters={filters} />
         <ClassWiseChart filters={filters} />
+        <BreakdownDonut filters={filters} />
       </div>
     </main>
   );
