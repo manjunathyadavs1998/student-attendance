@@ -86,7 +86,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 ## Phase 6: Student records table
 
-- [ ] 51 `feat/table-primitives`: shadcn Table + `StatusBadge`
+- [x] 51 `feat/table-primitives`: shadcn Table + `StatusBadge`
 - [ ] 52 `feat/student-avatar`: initials avatar with deterministic colour
 - [ ] 53 `feat/records-query`: `useAttendanceRecords(params)` (*placeholderData: keepPreviousData*)
 - [ ] 54 `feat/records-table`: rows rendered from data
