@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { Search } from 'lucide-react';
+import { useDebounce } from '@/hooks/useDebounce';
 import { format, parseISO } from 'date-fns';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { StudentAvatar } from '@/components/common/StudentAvatar';
@@ -15,7 +18,9 @@ import type { AttendanceFilters } from '@/types/api';
 import { useAttendanceRecords } from '../api/useAttendanceRecords';
 
 export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
-  const query = useAttendanceRecords(filters);
+  const [search, setSearch] = useState('');
+  const q = useDebounce(search.trim());
+  const query = useAttendanceRecords({ ...filters, q: q || undefined });
   const rows = query.data?.items;
   return (
     <section
@@ -24,6 +29,17 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
     >
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <h2 className="mr-auto text-lg font-semibold">Student Attendance Records</h2>
+        <label className="flex h-10 w-full items-center gap-2 rounded-md border border-line px-3 text-sm focus-within:ring-2 focus-within:ring-ring sm:w-52">
+          <Search aria-hidden="true" className="size-4 shrink-0 text-t2" />
+          <input
+            type="search"
+            aria-label="Search attendance records"
+            placeholder="Name or roll number"
+            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-t3"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </label>
       </div>
       {query.isPending && <p role="status">Loading records…</p>}
       {query.isError && (

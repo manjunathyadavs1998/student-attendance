@@ -90,7 +90,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 52 `feat/student-avatar`: initials avatar with deterministic colour
 - [x] 53 `feat/records-query`: `useAttendanceRecords(params)` (*placeholderData: keepPreviousData*)
 - [x] 54 `feat/records-table`: rows rendered from data
-- [ ] 55 `feat/records-search`: search box using `useDebounce` (*controlled inputs*)
+- [x] 55 `feat/records-search`: search box using `useDebounce` (*controlled inputs*)
 - [ ] 56 `feat/records-sort`: Sort-by dropdown (*useReducer for table state*)
 - [ ] 57 `feat/records-filter-popover`: quick filter popover
 - [ ] 58 `feat/records-pagination`: server-side pagination (*useTransition*)
