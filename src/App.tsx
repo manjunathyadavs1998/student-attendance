@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppShell } from '@/components/layout/AppShell';
 
@@ -21,18 +21,16 @@ const PLACEHOLDER_ROUTES = [
 
 export default function App() {
   return (
-    <Suspense fallback={<p role="status">Loading page…</p>}>
-      <Routes>
-        <Route element={<AppShell />}>
-          <Route path="/" element={<HomePage />} />
-          {/* Routes can be generated from data: `key` is required on list items, as in any .map() */}
-          {PLACEHOLDER_ROUTES.map(({ path, title }) => (
-            <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
-          ))}
-          {/* "*" matches any path no other route did; React Router ranks it last */}
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </Suspense>
+    <Routes>
+      <Route element={<AppShell />}>
+        <Route path="/" element={<HomePage />} />
+        {/* Routes can be generated from data: `key` is required on list items, as in any .map() */}
+        {PLACEHOLDER_ROUTES.map(({ path, title }) => (
+          <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
+        ))}
+        {/* "*" matches any path no other route did; React Router ranks it last */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }

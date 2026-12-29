@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { Header } from './Header';
@@ -31,7 +32,9 @@ export function AppShell() {
             `key={pathname}` gives each route its own boundary instance, so navigating away
             from a crashed page clears the error instead of keeping the fallback on screen. */}
         <ErrorBoundary key={pathname}>
-          <Outlet />
+          <Suspense fallback={<p role="status">Loading page…</p>}>
+            <Outlet />
+          </Suspense>
         </ErrorBoundary>
       </div>
     </div>
