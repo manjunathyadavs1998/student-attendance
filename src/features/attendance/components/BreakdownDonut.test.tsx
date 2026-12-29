@@ -64,6 +64,25 @@ it('shows the present rate regardless of slice order and updates for applied fil
   expect(screen.queryByRole('img')).toBeNull();
 });
 
+it('pairs each status with its percentage and count as filters change', async () => {
+  const { chart } = setup();
+  const { rerender } = render(chart('A'));
+  const legend = await screen.findByRole('list', { name: 'Attendance by status' });
+  const rows = within(legend).getAllByRole('listitem');
+  expect(rows).toHaveLength(3);
+  expect(rows[0]).toHaveTextContent(/Late\s*12\.5% \(1\)/);
+  expect(rows[1]).toHaveTextContent(/Present\s*75\.0% \(6\)/);
+  expect(rows[2]).toHaveTextContent(/Absent\s*12\.5% \(1\)/);
+
+  rerender(chart('B'));
+  expect(await screen.findByText('100.0% (1)')).toBeVisible();
+  expect(screen.getAllByText('0.0% (0)')).toHaveLength(2);
+
+  rerender(chart('C'));
+  await screen.findByText('No attendance records match these filters.');
+  expect(screen.queryByRole('list')).toBeNull();
+});
+
 it('retries a failed breakdown request', async () => {
   const user = userEvent.setup();
   const { request, chart } = setup();

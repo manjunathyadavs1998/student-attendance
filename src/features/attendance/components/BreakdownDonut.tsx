@@ -4,7 +4,7 @@ import { ChartCard } from '@/components/common/ChartCard';
 import { Button } from '@/components/ui/button';
 import { ChartContainer } from '@/components/ui/chart';
 import { apiFetch } from '@/lib/api-client';
-import { formatPercent } from '@/lib/formatters';
+import { formatNumber, formatPercent } from '@/lib/formatters';
 import type { AttendanceFilters, BreakdownSlice } from '@/types/api';
 import { attendanceKeys } from '../api/attendanceKeys';
 import { attendanceChartConfig } from './chartConfig';
@@ -35,7 +35,32 @@ export function BreakdownDonut({ filters }: { filters: AttendanceFilters }) {
       )}
       {data &&
         (data.some(({ count }) => count > 0) ? (
-          <StatusRing slices={data} />
+          <div className="flex flex-wrap items-center gap-4">
+            <StatusRing slices={data} />
+            <ul
+              aria-label="Attendance by status"
+              className="min-w-0 grow basis-48 divide-y divide-line text-sm text-t1"
+            >
+              {data.map(({ status, count, pct }) => (
+                <li
+                  key={status}
+                  className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+                >
+                  <span className="flex items-center gap-2 font-medium">
+                    <span
+                      aria-hidden="true"
+                      className="size-3 rounded-sm"
+                      style={{ backgroundColor: attendanceChartConfig[status].color }}
+                    />
+                    {attendanceChartConfig[status].label}
+                  </span>
+                  <span className="tabular-nums">
+                    {formatPercent(pct)} ({formatNumber(count)})
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : (
           <p className="text-sm text-t2">No attendance records match these filters.</p>
         ))}
@@ -57,7 +82,7 @@ function StatusRing({ slices }: { slices: BreakdownSlice[] }) {
       aria-label={slices
         .map(({ status, pct }) => `${attendanceChartConfig[status].label}: ${formatPercent(pct)}`)
         .join(', ')}
-      className="relative mx-auto aspect-square w-full max-w-48"
+      className="relative mx-auto aspect-square min-w-0 max-w-48 grow basis-40"
     >
       <ChartContainer config={attendanceChartConfig} className="aspect-square">
         <PieChart accessibilityLayer={false}>
