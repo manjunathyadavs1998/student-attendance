@@ -1,4 +1,7 @@
-import { GraduationCap } from 'lucide-react';
+import { GraduationCap, Moon, Sun } from 'lucide-react';
+import { useLayoutEffect } from 'react';
+import { useUiStore } from '@/features/ui/ui.store';
+import { Button } from '@/components/ui/button';
 import { Link } from 'react-router';
 import { cn } from '@/lib/utils';
 import { NotificationBell } from './NotificationBell';
@@ -13,6 +16,11 @@ interface HeaderProps {
 
 /** Top bar. Left: the brand. Right: notifications and the user menu. */
 export function Header({ className, mobile }: HeaderProps) {
+  const dark = useUiStore((state) => state.dark);
+  const toggle = useUiStore((state) => state.toggleDark);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
   return (
     <header
       className={cn(
@@ -40,6 +48,15 @@ export function Header({ className, mobile }: HeaderProps) {
 
       <div className="flex items-center gap-1 md:gap-4">
         {/* Temporary: 1 mirrors the dot in the mockup. Real count comes with the API (Phase 2+). */}
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Dark theme"
+          aria-pressed={dark}
+          onClick={toggle}
+        >
+          {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+        </Button>
         <NotificationBell unreadCount={1} />
         {/* Thin divider between the bell and the user, as in the mockup */}
         <div className="hidden h-8 w-px bg-line md:block" aria-hidden="true" />

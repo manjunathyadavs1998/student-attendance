@@ -77,6 +77,28 @@
     --ring: var(--brand); /* keyboard focus outline */
   }
 
+  html.dark {
+    color-scheme: dark;
+    --canvas: 15 18 25;
+    --surface: 26 31 42;
+    --surface-2: 38 45 60;
+    --line: 66 77 95;
+    --t1: 243 245 250;
+    --t2: 202 211 224;
+    --t3: 168 180 198;
+    --nav-active: 241 245 249;
+    --brand-strong: 255 156 129;
+    --primary-foreground: 30 22 21;
+    --present-strong: 116 226 169;
+    --absent-strong: 255 155 139;
+    --destructive-foreground: 30 22 21;
+    --late-strong: 255 212 119;
+    --avatar-1: 255 176 154;
+    --avatar-2: 148 203 255;
+    --avatar-3: 209 175 255;
+    --avatar-4: 131 226 219;
+  }
+
   /* Let the app fill the viewport so layouts can use h-full / grid rows */
   html,
   body,
