@@ -1,4 +1,5 @@
 import { useReducer, useState, useTransition } from 'react';
+import { useTablePrefs } from '../tablePrefs.store';
 import { RecordsPagination } from './RecordsPagination';
 import { ExportRecords } from './ExportRecords';
 import type { RecordsQuery } from '@/types/api';
@@ -37,8 +38,6 @@ const sortOptions: Record<Sort, string> = {
 
 interface TableState {
   page: number;
-  pageSize: number;
-  sort: Sort;
   status?: RecordsQuery['status'];
 }
 
@@ -49,9 +48,14 @@ function tableReducer(state: TableState, changes: Partial<TableState>): TableSta
 export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
   const [search, setSearch] = useState('');
   const q = useDebounce(search.trim());
-  const [state, update] = useReducer(tableReducer, { sort: 'date:desc', page: 1, pageSize: 10 });
+  const [state, update] = useReducer(tableReducer, { page: 1 });
+  const { sort, pageSize, save } = useTablePrefs();
+  function changePreferences(changes: Parameters<typeof save>[0]) {
+    save(changes);
+    update({ page: 1 });
+  }
   const [pending, startTransition] = useTransition();
-  const query = useAttendanceRecords({ ...filters, ...state, q: q || undefined });
+  const query = useAttendanceRecords({ ...filters, ...state, sort, pageSize, q: q || undefined });
   const rows = query.data?.items;
   return (
     <section
@@ -77,8 +81,8 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
         <select
           aria-label="Sort records by"
           className="h-10 rounded-md border border-line bg-surface px-2 text-sm"
-          value={state.sort}
-          onChange={(event) => update({ sort: event.target.value as Sort })}
+          value={sort}
+          onChange={(event) => changePreferences({ sort: event.target.value as Sort })}
         >
           {Object.entries(sortOptions).map(([key, label]) => (
             <option key={key} value={key}>
@@ -153,7 +157,7 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
           total={query.data.total}
           busy={pending || query.isPlaceholderData || q !== search.trim()}
           onPage={(page) => startTransition(() => update({ page }))}
-          onSize={(pageSize) => update({ pageSize })}
+          onSize={(pageSize) => changePreferences({ pageSize })}
         />
       )}
     </section>
