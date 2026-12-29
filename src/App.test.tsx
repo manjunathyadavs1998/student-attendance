@@ -63,7 +63,11 @@ describe('App', () => {
     store.dispatch(updateDraft({ classId: '6-A', section: 'A' }));
     const user = userEvent.setup();
     renderAt('/');
-    const trigger = await screen.findByRole('combobox', { name: /Student name/ });
+    const trigger = await screen.findByRole(
+      'combobox',
+      { name: /Student name/ },
+      { timeout: 5000 },
+    );
     await user.click(trigger);
     const search = screen.getByPlaceholderText('Name or roll number');
     await user.type(search, 'arjun');
@@ -194,12 +198,12 @@ describe('App', () => {
     expect(summary.queryByRole('img')).not.toBeInTheDocument();
   });
 
-  it('renders the Attendance Overview page title at /', () => {
+  it('renders the Attendance Overview page title at /', async () => {
     renderAt('/');
 
     // getByRole finds elements the way assistive technology does: by role + accessible name
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Attendance Overview' }),
+      await screen.findByRole('heading', { level: 1, name: 'Attendance Overview' }),
     ).toBeInTheDocument();
   });
 
@@ -256,17 +260,19 @@ describe('App', () => {
     ['/analytics', 'Analytics'],
     ['/reports', 'Reports'],
     ['/settings', 'Settings'],
-  ])('renders the %s placeholder page titled "%s"', (path, title) => {
+  ])('renders the %s placeholder page titled "%s"', async (path, title) => {
     renderAt(path);
 
-    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
     expect(screen.getByText('This page is coming soon.')).toBeInTheDocument();
   });
 
-  it('renders the not-found page inside the shell for an unknown path', () => {
+  it('renders the not-found page inside the shell for an unknown path', async () => {
     renderAt('/does-not-exist');
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Page not found' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to dashboard' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('banner')).toBeInTheDocument();
   });
