@@ -1,5 +1,6 @@
 import { useReducer, useState, useTransition } from 'react';
 import { RecordsPagination } from './RecordsPagination';
+import { ExportRecords } from './ExportRecords';
 import type { RecordsQuery } from '@/types/api';
 import { RecordFilters } from './RecordFilters';
 import { Search } from 'lucide-react';
@@ -89,6 +90,11 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
           applied={filters.status}
           status={state.status}
           onChange={(status) => update({ status })}
+        />
+        <ExportRecords
+          rows={rows ?? []}
+          disabled={query.isFetching || q !== search.trim() || pending}
+          page={state.page}
         />
       </div>
       {query.isPending && <p role="status">Loading records…</p>}
