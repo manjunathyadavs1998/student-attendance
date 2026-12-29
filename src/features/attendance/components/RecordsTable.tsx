@@ -1,5 +1,6 @@
 import { useReducer, useState } from 'react';
 import type { RecordsQuery } from '@/types/api';
+import { RecordFilters } from './RecordFilters';
 import { Search } from 'lucide-react';
 import { useDebounce } from '@/hooks/useDebounce';
 import { format, parseISO } from 'date-fns';
@@ -34,6 +35,7 @@ const sortOptions: Record<Sort, string> = {
 
 interface TableState {
   sort: Sort;
+  status?: RecordsQuery['status'];
 }
 
 function tableReducer(state: TableState, changes: Partial<TableState>): TableState {
@@ -76,6 +78,11 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
             </option>
           ))}
         </select>
+        <RecordFilters
+          applied={filters.status}
+          status={state.status}
+          onChange={(status) => update({ status })}
+        />
       </div>
       {query.isPending && <p role="status">Loading records…</p>}
       {query.isError && (

@@ -92,7 +92,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 54 `feat/records-table`: rows rendered from data
 - [x] 55 `feat/records-search`: search box using `useDebounce` (*controlled inputs*)
 - [x] 56 `feat/records-sort`: Sort-by dropdown (*useReducer for table state*)
-- [ ] 57 `feat/records-filter-popover`: quick filter popover
+- [x] 57 `feat/records-filter-popover`: quick filter popover
 - [ ] 58 `feat/records-pagination`: server-side pagination (*useTransition*)
 - [ ] 59 `feat/records-export`: CSV download of the current page (*useRef, Blob*)
 - [ ] 60 `feat/table-prefs-store`: persist page size + sort in Zustand
