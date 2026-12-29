@@ -34,7 +34,7 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
           <input
             type="search"
             aria-label="Search attendance records"
-            placeholder="Name or roll number"
+            placeholder="Search name or roll no."
             className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-t3"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
