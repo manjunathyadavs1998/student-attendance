@@ -1,4 +1,5 @@
-import { useReducer, useState } from 'react';
+import { useReducer, useState, useTransition } from 'react';
+import { RecordsPagination } from './RecordsPagination';
 import type { RecordsQuery } from '@/types/api';
 import { RecordFilters } from './RecordFilters';
 import { Search } from 'lucide-react';
@@ -34,18 +35,21 @@ const sortOptions: Record<Sort, string> = {
 };
 
 interface TableState {
+  page: number;
+  pageSize: number;
   sort: Sort;
   status?: RecordsQuery['status'];
 }
 
 function tableReducer(state: TableState, changes: Partial<TableState>): TableState {
-  return { ...state, ...changes };
+  return { ...state, page: 1, ...changes };
 }
 
 export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
   const [search, setSearch] = useState('');
   const q = useDebounce(search.trim());
-  const [state, update] = useReducer(tableReducer, { sort: 'date:desc' });
+  const [state, update] = useReducer(tableReducer, { sort: 'date:desc', page: 1, pageSize: 10 });
+  const [pending, startTransition] = useTransition();
   const query = useAttendanceRecords({ ...filters, ...state, q: q || undefined });
   const rows = query.data?.items;
   return (
@@ -63,7 +67,10 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
             placeholder="Search name or roll no."
             className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-t3"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              update({ page: 1 });
+            }}
           />
         </label>
         <select
@@ -132,6 +139,16 @@ export function RecordsTable({ filters }: { filters: AttendanceFilters }) {
             ))}
           </TableBody>
         </Table>
+      )}
+      {query.data && (
+        <RecordsPagination
+          page={query.data.page}
+          pageSize={query.data.pageSize}
+          total={query.data.total}
+          busy={pending || query.isPlaceholderData || q !== search.trim()}
+          onPage={(page) => startTransition(() => update({ page }))}
+          onSize={(pageSize) => update({ pageSize })}
+        />
       )}
     </section>
   );

@@ -23,6 +23,17 @@ function setup() {
   return userEvent.setup();
 }
 
+it('moves between server pages and resets the page on sort and size changes', async () => {
+  const user = setup();
+  await user.click(await screen.findByRole('button', { name: 'Next' }));
+  expect(await screen.findByText(/^11–20 of/)).toBeVisible();
+  await user.selectOptions(screen.getByLabelText('Sort records by'), 'student:asc');
+  expect(await screen.findByText(/^1–10 of/)).toBeVisible();
+  await user.selectOptions(screen.getByLabelText('Rows'), '5');
+  expect(await screen.findByText(/^1–5 of/)).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
+});
+
 it('narrows records by roll number and restores the class after clearing', async () => {
   const user = setup();
   const search = screen.getByRole('searchbox');
