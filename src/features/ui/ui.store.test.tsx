@@ -9,7 +9,7 @@ const STORAGE_KEY = 'attendly-ui';
 // in-memory state and the saved copy before each one.
 beforeEach(() => {
   localStorage.clear();
-  useUiStore.setState({ sidebarCollapsed: false });
+  useUiStore.setState({ sidebarCollapsed: false, dark: false });
 });
 
 describe('useUiStore: state and actions', () => {
@@ -36,11 +36,15 @@ describe('useUiStore: persistence', () => {
     useUiStore.getState().setSidebarCollapsed(true);
 
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')).toEqual({
-      state: { sidebarCollapsed: true },
+      state: { sidebarCollapsed: true, dark: false },
       version: 1,
     });
   });
 
+  it('persists the theme independently of sidebar state', () => {
+    useUiStore.getState().toggleDark();
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').state.dark).toBe(true);
+  });
   it('restores the saved value on load (rehydrate)', async () => {
     localStorage.setItem(
       STORAGE_KEY,
