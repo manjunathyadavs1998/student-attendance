@@ -5,6 +5,7 @@ import { getResponse } from 'msw';
 import { afterEach, expect, it, vi } from 'vitest';
 import { attendanceRecordHandlers } from '@/mocks/handlers/attendance-records';
 import { RecordsTable } from './RecordsTable';
+import { useTablePrefs } from '../tablePrefs.store';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -12,6 +13,7 @@ afterEach(() => {
 });
 
 function setup() {
+  useTablePrefs.setState(useTablePrefs.getInitialState());
   vi.stubEnv('VITE_API_URL', '/api');
   vi.stubGlobal('fetch', (url: URL) => getResponse(attendanceRecordHandlers, new Request(url)));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

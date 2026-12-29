@@ -95,7 +95,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 57 `feat/records-filter-popover`: quick filter popover
 - [x] 58 `feat/records-pagination`: server-side pagination (*useTransition*)
 - [x] 59 `feat/records-export`: CSV download of the current page (*useRef, Blob*)
-- [ ] 60 `feat/table-prefs-store`: persist page size + sort in Zustand
+- [x] 60 `feat/table-prefs-store`: persist page size + sort in Zustand
 
 ## Phase 7: Students requiring attention
 
