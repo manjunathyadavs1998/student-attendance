@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router';
 import { useAppSelector } from '@/app/store';
 import { PageHeader } from '@/components/common/PageHeader';
+import { AtRiskCard } from '@/features/students/components/AtRiskCard';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
 import { BreakdownDonut } from '@/features/attendance/components/BreakdownDonut';
@@ -49,6 +50,7 @@ function HomePage() {
         <BreakdownDonut filters={filters} />
       </div>
       <RecordsTable key={JSON.stringify(filters)} filters={filters} />
+      <AtRiskCard />
     </main>
   );
 }
