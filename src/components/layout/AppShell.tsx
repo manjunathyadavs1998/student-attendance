@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { Header } from './Header';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { Sidebar } from './Sidebar';
 
 /**
@@ -16,12 +17,12 @@ import { Sidebar } from './Sidebar';
  */
 export function AppShell() {
   const { pathname } = useLocation();
+  const mobile = useMediaQuery('(max-width: 767px)');
 
   return (
-    <div className="grid h-dvh grid-cols-[5rem_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-4 p-4">
-      <Header className="col-span-2" />
-
-      <Sidebar />
+    <div className="grid h-dvh grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-2 p-2 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-4 md:p-4">
+      <Header className="md:col-span-2" mobile={mobile} />
+      {!mobile && <Sidebar />}
 
       {/* min-w-0 / min-h-0 let this grid cell shrink below its content size, so wide or tall
           pages scroll inside the cell instead of stretching the whole layout */}
