@@ -110,7 +110,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 66 `feat/mobile-sidebar`: Sheet-based sidebar on small screens
 - [x] 67 `feat/dark-theme`: dark tokens + toggle in Zustand (*useLayoutEffect to avoid flash*)
 - [x] 68 `perf/lazy-routes`: `React.lazy` + `Suspense` per route
-- [ ] 69 `a11y/pass`: focus rings, aria labels, keyboard checks
+- [x] 69 `a11y/pass`: focus rings, aria labels, keyboard checks
 
 ## Phase 9: More pages (practise mutations and forms)
 
