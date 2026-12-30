@@ -4,6 +4,7 @@ dist/
 dist-ssr/
 coverage/
 *.local
+.attendly.local.tmp
 
 # env
 .env
