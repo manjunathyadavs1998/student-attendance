@@ -121,7 +121,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 74 `feat/classes-page`: classroom rosters
 - [x] 75 `feat/reports`: filtered reports and analytics
 - [x] 76 `feat/settings`: attendance preferences (*useContext*)
-- [ ] 77 `refactor/school-queries`: share read logic with the local server
+- [x] 77 `refactor/school-queries`: share read logic with the local server
 - [ ] 78 `feat/local-api`: swap browser MSW for the persistent local backend
 - [ ] 79 `docs/local-workflow`: document and verify the local development workflow
 
