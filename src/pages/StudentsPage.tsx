@@ -1,3 +1,5 @@
+import { StudentForm } from '@/features/students/components/StudentForm';
+import { useClasses } from '@/features/classes/api/useClasses';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -9,6 +11,8 @@ import { apiFetch } from '@/lib/api-client';
 import type { Student } from '@/types/attendance';
 
 export default function StudentsPage() {
+  const rooms = useClasses();
+  const [editing, setEditing] = useState<Student | null>();
   const [search, setSearch] = useState('');
   const q = useDebounce(search.trim());
   const params = { q };
@@ -18,7 +22,15 @@ export default function StudentsPage() {
   });
   return (
     <main className="space-y-4 p-2">
-      <PageHeader title="Students" description="School roster" />
+      <PageHeader title="Students" description="School roster">
+        <Button disabled={!rooms.data} onClick={() => setEditing(null)}>
+          Add student
+        </Button>
+      </PageHeader>
+      {rooms.isError && <Button onClick={() => rooms.refetch()}>Retry classes</Button>}
+      {editing !== undefined && rooms.data && (
+        <StudentForm student={editing} rooms={rooms.data} onClose={() => setEditing(undefined)} />
+      )}
       <section className="rounded-2xl bg-surface p-4 shadow-card">
         <input
           type="search"
@@ -43,6 +55,14 @@ export default function StudentsPage() {
                   {student.rollNo} · Class {student.classId}
                 </p>
               </div>
+              <Button
+                variant="outline"
+                disabled={!rooms.data}
+                aria-label={'Edit ' + student.name}
+                onClick={() => setEditing(student)}
+              >
+                Edit
+              </Button>
             </li>
           ))}
         </ul>

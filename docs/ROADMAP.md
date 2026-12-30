@@ -116,7 +116,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 
 - [x] 70 `feat/students-page`: student roster, search and form dependencies
 - [x] 71 `feat/school-writes`: validate student edits and daily marks
-- [ ] 72 `feat/student-form`: add/edit with react-hook-form + zod (*useActionState, useFormStatus*)
+- [x] 72 `feat/student-form`: add/edit with react-hook-form + zod (*useActionState, useFormStatus*)
 - [ ] 73 `feat/mark-attendance`: per-row present/absent/late (*useMutation, optimistic updates, useOptimistic*)
 - [ ] 74 `feat/classes-page`: classroom rosters
 - [ ] 75 `feat/reports`: filtered reports and analytics

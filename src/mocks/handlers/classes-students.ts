@@ -1,11 +1,30 @@
 import { http, HttpResponse } from 'msw';
 import classes from '../data/classes.json';
-import students from '../data/students.json';
+import { seedSchool, saveStudent, today } from '../../data/school';
+const seedDate = today();
+export const school = seedSchool();
+export function mockSchool() {
+  return today() === seedDate ? school : seedSchool();
+}
+const students = school.students;
+
+async function writeStudent(request: Request, id?: string) {
+  try {
+    return HttpResponse.json(saveStudent(school, await request.json(), id));
+  } catch (error) {
+    return HttpResponse.json(
+      { message: error instanceof Error ? error.message : 'Invalid student' },
+      { status: 400 },
+    );
+  }
+}
 
 // Section belongs to the classroom, so look it up by the student's class ID.
 const sectionByClass = new Map(classes.map(({ id, section }) => [id, section]));
 
 export const classStudentHandlers = [
+  http.post('/api/students', ({ request }) => writeStudent(request)),
+  http.put('/api/students/:id', ({ request, params }) => writeStudent(request, String(params.id))),
   http.get('/api/classes', () => HttpResponse.json(classes)),
 
   http.get('/api/students', ({ request }) => {
