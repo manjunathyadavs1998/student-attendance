@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { getResponse } from 'msw';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
-import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { store } from '@/app/store';
 import { reset, updateDraft } from '@/features/filters/filters.slice';
 import { attendanceRecordHandlers } from '@/mocks/handlers/attendance-records';
@@ -41,6 +41,11 @@ function renderAt(path: string) {
 }
 
 describe('App', () => {
+  // Transform the chart and calendar dependencies outside the first interaction's time budget.
+  beforeAll(async () => {
+    await import('./pages/HomePage');
+  }, 20000);
+
   function setupDropdowns() {
     // Radix and Command rely on browser layout APIs missing in jsdom.
     vi.stubGlobal(
