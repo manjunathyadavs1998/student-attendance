@@ -125,6 +125,7 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 78 `feat/local-api`: swap browser MSW for the persistent local backend
 - [x] 79 `docs/local-workflow`: document and verify the local development workflow
 - [x] 80 `feat/header-actions`: show attendance follow-ups from the bell and connect the account menu to settings
+- [x] 81 `test/route-integration`: isolate cold route loading and verify attendance rollback and retry
 
 ---
 
