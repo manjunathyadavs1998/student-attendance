@@ -28,6 +28,7 @@ it('keeps edits after a duplicate roll number error and closes on success', asyn
   await user.click(screen.getByText('Save student'));
   expect(await screen.findByRole('alert')).toHaveTextContent('Roll number already in use');
   expect(screen.getByLabelText('Student name')).toHaveValue('Tara');
+  expect(screen.getByRole('combobox')).toHaveValue('6-A');
   await user.type(screen.getByLabelText('Roll number'), '3');
   await user.click(screen.getByText('Save student'));
   await waitFor(() => expect(close).toHaveBeenCalledOnce());

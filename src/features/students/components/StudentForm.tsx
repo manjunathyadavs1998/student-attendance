@@ -61,7 +61,7 @@ export function StudentForm({ student, rooms, onClose }: Props) {
         className="max-h-[90dvh] w-[95vw] overflow-auto rounded-xl border-line"
       >
         <DialogTitle>{student ? 'Edit student' : 'Add student'}</DialogTitle>
-        <form action={action} className="space-y-4">
+        <form action={action} onReset={(event) => event.preventDefault()} className="space-y-4">
           <fieldset disabled={pending} className="space-y-4 text-sm font-medium">
             {(['name', 'rollNo'] as const).map((name) => (
               <Controller
