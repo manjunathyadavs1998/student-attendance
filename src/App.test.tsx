@@ -264,17 +264,24 @@ describe('App', () => {
     renderAt('/classes');
     expect(await screen.findByRole('heading', { name: 'Classes', level: 1 })).toBeVisible();
   });
-  // it.each runs the same test once per row
-  it.each([
-    ['/analytics', 'Analytics'],
-    ['/reports', 'Reports'],
-    ['/settings', 'Settings'],
-  ])('renders the %s placeholder page titled "%s"', async (path, title) => {
-    renderAt(path);
-
-    expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-    expect(screen.getByText('This page is coming soon.')).toBeInTheDocument();
+  it('opens Reports', async () => {
+    renderAt('/reports');
+    expect(await screen.findByRole('heading', { name: 'Reports', level: 1 })).toBeVisible();
   });
+  it('opens Analytics', async () => {
+    renderAt('/analytics');
+    expect(await screen.findByRole('heading', { name: 'Analytics', level: 1 })).toBeVisible();
+  });
+  // it.each runs the same test once per row
+  it.each([['/settings', 'Settings']])(
+    'renders the %s placeholder page titled "%s"',
+    async (path, title) => {
+      renderAt(path);
+
+      expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+      expect(screen.getByText('This page is coming soon.')).toBeInTheDocument();
+    },
+  );
 
   it('renders the not-found page inside the shell for an unknown path', async () => {
     renderAt('/does-not-exist');
