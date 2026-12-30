@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import classes from '../data/classes.json';
-import { seedSchool, saveStudent, today } from '../../data/school';
+import { seedSchool, saveStudent, today, registerRows, saveMark } from '../../data/school';
 const seedDate = today();
 export const school = seedSchool();
 export function mockSchool() {
@@ -23,6 +23,16 @@ async function writeStudent(request: Request, id?: string) {
 const sectionByClass = new Map(classes.map(({ id, section }) => [id, section]));
 
 export const classStudentHandlers = [
+  http.get('/api/attendance/register', ({ request }) =>
+    HttpResponse.json(registerRows(school, new URL(request.url).searchParams)),
+  ),
+  http.put('/api/attendance/marks', async ({ request }) => {
+    try {
+      return HttpResponse.json(saveMark(school, await request.json()));
+    } catch {
+      return HttpResponse.json({ message: 'Invalid mark' }, { status: 400 });
+    }
+  }),
   http.post('/api/students', ({ request }) => writeStudent(request)),
   http.put('/api/students/:id', ({ request, params }) => writeStudent(request, String(params.id))),
   http.get('/api/classes', () => HttpResponse.json(classes)),
