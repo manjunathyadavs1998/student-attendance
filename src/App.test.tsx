@@ -260,9 +260,12 @@ describe('App', () => {
     renderAt('/attendance');
     expect(await screen.findByRole('heading', { name: 'Attendance', level: 1 })).toBeVisible();
   });
+  it('opens Classes', async () => {
+    renderAt('/classes');
+    expect(await screen.findByRole('heading', { name: 'Classes', level: 1 })).toBeVisible();
+  });
   // it.each runs the same test once per row
   it.each([
-    ['/classes', 'Classes'],
     ['/analytics', 'Analytics'],
     ['/reports', 'Reports'],
     ['/settings', 'Settings'],
