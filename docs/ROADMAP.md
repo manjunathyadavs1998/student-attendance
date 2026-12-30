@@ -123,16 +123,21 @@ Concepts in *italics* are the React/tooling ideas that PR practises.
 - [x] 76 `feat/settings`: attendance preferences (*useContext*)
 - [x] 77 `refactor/school-queries`: share read logic with the local server
 - [x] 78 `feat/local-api`: swap browser MSW for the persistent local backend
-- [ ] 79 `docs/local-workflow`: document and verify the local development workflow
+- [x] 79 `docs/local-workflow`: document and verify the local development workflow
+- [ ] 80 `feat/header-actions`: show attendance follow-ups from the bell and connect the account menu to settings
 
 ---
 
-## API contract (implemented by MSW; the real backend must match)
+## Local API contract
 
 | Method & path | Query params | Returns |
 |---|---|---|
 | `GET /api/classes` | – | `ClassRoom[]` (`{ id, grade, section }`) |
 | `GET /api/students` | `classId?, section?, q?` | `Student[]` |
+| `POST /api/students` | JSON `{ name, rollNo, classId }` | saved Student |
+| `PUT /api/students/:id` | JSON `{ name, rollNo, classId }` | updated Student |
+| `GET /api/attendance/register` | `classId, date` | `{ student, status }[]` with null for unmarked |
+| `PUT /api/attendance/marks` | JSON `{ studentId, date, status }` | saved AttendanceRecord |
 | `GET /api/attendance/summary` | filters* | `{ total, present, absent, late, classes, spark: {present[],absent[],late[],total[]} }` |
 | `GET /api/attendance/trend` | filters* | `{ date, presentPct, absentPct }[]` |
 | `GET /api/attendance/class-wise` | filters* | `{ grade, avgPct }[]` |
