@@ -1,4 +1,5 @@
-import { ChevronDown, LogOut, User } from 'lucide-react';
+import { ChevronDown, Settings, FileText } from 'lucide-react';
+import { Link } from 'react-router';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -52,16 +53,21 @@ export function UserMenu({ name, role }: UserMenuProps) {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
-        <DropdownMenuLabel>My account</DropdownMenuLabel>
+        <DropdownMenuLabel>
+          {name} · {role}
+        </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {/* Items do nothing yet: Profile and Sign out need routes/auth that come later */}
-        <DropdownMenuItem>
-          <User className="mr-2 size-4" aria-hidden="true" />
-          Profile
+        <DropdownMenuItem asChild>
+          <Link to="/settings">
+            <Settings className="mr-2 size-4" aria-hidden="true" />
+            Settings
+          </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          <LogOut className="mr-2 size-4" aria-hidden="true" />
-          Sign out
+        <DropdownMenuItem asChild>
+          <Link to="/reports">
+            <FileText className="mr-2 size-4" aria-hidden="true" />
+            Reports
+          </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

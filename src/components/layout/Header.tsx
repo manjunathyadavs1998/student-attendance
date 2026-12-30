@@ -47,7 +47,6 @@ export function Header({ className, mobile }: HeaderProps) {
       </Link>
 
       <div className="flex items-center gap-1 md:gap-4">
-        {/* Temporary: 1 mirrors the dot in the mockup. Real count comes with the API (Phase 2+). */}
         <Button
           variant="ghost"
           size="icon"
@@ -57,10 +56,9 @@ export function Header({ className, mobile }: HeaderProps) {
         >
           {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
         </Button>
-        <NotificationBell unreadCount={1} />
+        <NotificationBell />
         {/* Thin divider between the bell and the user, as in the mockup */}
         <div className="hidden h-8 w-px bg-line md:block" aria-hidden="true" />
-        {/* Temporary: hardcoded until there's a signed-in user */}
         <UserMenu name="Admin" role="School Administrator" />
       </div>
     </header>
