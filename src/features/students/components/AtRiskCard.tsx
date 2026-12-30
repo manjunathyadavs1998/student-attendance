@@ -1,9 +1,12 @@
+import { useContext } from 'react';
+import { SettingsContext } from '@/app/settings';
 import { ChartCard } from '@/components/common/ChartCard';
 import { Button } from '@/components/ui/button';
 import { useAtRiskStudents } from '../api/useAtRiskStudents';
 import { AtRiskItem } from './AtRiskItem';
 
-export function AtRiskCard({ threshold = 75 }: { threshold?: number }) {
+export function AtRiskCard() {
+  const { threshold } = useContext(SettingsContext);
   const query = useAtRiskStudents(threshold);
   return (
     <ChartCard

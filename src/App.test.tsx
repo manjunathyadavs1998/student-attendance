@@ -272,17 +272,10 @@ describe('App', () => {
     renderAt('/analytics');
     expect(await screen.findByRole('heading', { name: 'Analytics', level: 1 })).toBeVisible();
   });
-  // it.each runs the same test once per row
-  it.each([['/settings', 'Settings']])(
-    'renders the %s placeholder page titled "%s"',
-    async (path, title) => {
-      renderAt(path);
-
-      expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-      expect(screen.getByText('This page is coming soon.')).toBeInTheDocument();
-    },
-  );
-
+  it('opens Settings', async () => {
+    renderAt('/settings');
+    expect(await screen.findByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+  });
   it('renders the not-found page inside the shell for an unknown path', async () => {
     renderAt('/does-not-exist');
 
